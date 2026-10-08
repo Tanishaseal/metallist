@@ -1420,14 +1420,28 @@ button {
   }
 
   .hero-title {
-    font-size: 2.5rem !important;
+    font-size: 2rem !important;
     line-height: 1.2 !important;
   }
   
   .hero-subtitle {
-    font-size: 1.1rem !important;
+    font-size: 0.95rem !important;
     margin-left: auto;
     margin-right: auto;
+  }
+
+  /* Force Hero to 100vh and ensure layout accommodates carousel perfectly */
+  .bechtel-hero {
+    height: 100svh !important; 
+    min-height: 100svh !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  /* Make sure the carousel at bottom stays perfectly in view */
+  .bechtel-hero > div[style*="bottom: 1.5rem"] {
+    bottom: 0.75rem !important;
   }
   
   .hero-text-col {
@@ -1476,9 +1490,18 @@ button {
     width: 100% !important;
   }
   
-  /* Add padding to the logo on mobile so it shifts right and has space on all sides */
+  /* Add padding to the logo on mobile so it shifts right and has space on all sides, plus shrink logo */
   .brand-logo {
-    padding: 15px !important;
+    padding: 10px 15px !important;
+  }
+  .brand-logo img {
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+  }
+  .brand-logo-text {
+    font-size: 0.65rem !important;
+    line-height: 1.1 !important;
   }
   
   .header-inner {
