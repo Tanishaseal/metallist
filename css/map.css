@@ -505,17 +505,10 @@
 @media (max-width: 1024px) {
   .map-layout-grid-3col {
     grid-template-columns: 1fr;
-    grid-template-rows: auto 400px auto;
+    grid-template-rows: 250px 400px auto;
     height: auto;
     max-height: none;
-    gap: 3rem; /* Increased gap for more space */
-  }
-  
-  .map-sidebar-list {
-    border-right: none;
-    border-bottom: 2px solid var(--color-primary); /* Red border separator */
-    padding-bottom: 2rem;
-    margin-bottom: 2rem;
+    gap: 2rem;
   }
   
   .map-details-card {
@@ -529,7 +522,8 @@
     height: 100%;
   }
   
-  .map-details-card {
+  .map-sidebar-list {
+    border-right: none;
     border-bottom: 3px solid rgba(15, 23, 42, 0.1); /* Very prominent thick divider */
     padding-right: 0;
     padding-bottom: 1.5rem;
