@@ -505,9 +505,28 @@
 @media (max-width: 1024px) {
   .map-layout-grid-3col {
     grid-template-columns: 1fr;
-    grid-template-rows: 400px 500px 400px;
+    grid-template-rows: 250px 400px auto;
     height: auto;
     max-height: none;
+    gap: 2rem;
+  }
+  
+  .map-details-card {
+    min-height: auto;
+    padding: 2rem 1.5rem;
+    height: auto;
+  }
+  
+  .map-card-wrapper {
+    min-height: auto;
+    height: 100%;
+  }
+  
+  .map-sidebar-list {
+    border-right: none;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    padding-right: 0;
+    padding-bottom: 1rem;
   }
 }
 

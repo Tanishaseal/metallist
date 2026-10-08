@@ -1475,4 +1475,13 @@ button {
   iframe {
     width: 100% !important;
   }
+  
+  /* Add padding to the logo on mobile so it shifts right and has space on all sides */
+  .brand-logo {
+    padding: 15px !important;
+  }
+  
+  .header-inner {
+    padding: 15px !important;
+  }
 }
