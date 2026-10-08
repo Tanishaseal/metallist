@@ -1527,9 +1527,9 @@ button {
     max-height: 38px !important;
   }
   .site-footer .brand-logo img {
-    height: 48px !important;
-    min-height: 48px !important;
-    max-height: 48px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
   }
   .brand-logo-text {
     font-size: 0.65rem !important;
@@ -1552,9 +1552,9 @@ button {
 
 /* Make footer logo slightly larger on desktop */
 .site-footer .brand-logo img {
-  height: 76px !important;
-  min-height: 76px !important;
-  max-height: 76px !important;
+  height: 72px !important;
+  min-height: 72px !important;
+  max-height: 72px !important;
   transition: all var(--transition-medium);
 }
 
