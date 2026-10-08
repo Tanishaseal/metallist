@@ -194,7 +194,11 @@ function initProjectMap() {
       detailsPanel.innerHTML = `
         <div style="height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; color: #4b5563; font-size: 1.1rem; padding: 2rem; flex-direction: column;">
           <h3 style="font-size: 1.4rem; font-weight: 800; color: #000; margin-bottom: 1rem; font-family: var(--font-heading);">Explore Our Projects</h3>
-          <p>Tap on a particular project or location from the map or sidebar to check the details.</p>
+          <p style="margin-bottom: 2rem;">Tap on a particular project or location from the map or sidebar to check the details.</p>
+          <div style="background: rgba(255,255,255,0.6); padding: 0.75rem 1.25rem; border-radius: 30px; display: flex; align-items: center; justify-content: center; gap: 0.75rem; font-size: 0.95rem; font-weight: 800; color: #374151; margin-top: auto;">
+            <div style="width: 14px; height: 14px; background-color: #10B981; border-radius: 50%; border: 2px solid #FFF; box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.4);"></div>
+            <span>= Live Project</span>
+          </div>
         </div>
       `;
       return;
