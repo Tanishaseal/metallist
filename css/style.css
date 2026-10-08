@@ -164,6 +164,21 @@ button {
   border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
 }
 
+/* Force light logo, white text, and white toggle when drawer is open */
+.site-header.drawer-open .brand-logo .logo-dark {
+  display: none !important;
+}
+.site-header.drawer-open .brand-logo .logo-light {
+  display: block !important;
+}
+.site-header.drawer-open .brand-fallback-text,
+.site-header.drawer-open .brand-logo-text {
+  color: #FFFFFF !important;
+}
+.site-header.drawer-open .mobile-toggle span {
+  background-color: #FFFFFF !important;
+}
+
 .site-header.header-hidden {
   transform: translateY(-100%);
 }
