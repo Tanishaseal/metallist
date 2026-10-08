@@ -1484,4 +1484,13 @@ button {
   .header-inner {
     padding: 15px !important;
   }
+  
+  /* Fix metrics section overflow on mobile */
+  .metric-label, .metric-val {
+    white-space: normal !important;
+  }
+  
+  [style*="padding: 0 4rem;"] {
+    padding: 0 1.5rem !important;
+  }
 }
