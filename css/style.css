@@ -1521,11 +1521,15 @@ button {
   .brand-logo {
     padding: 10px 15px !important;
   }
-  .site-header .brand-logo img,
-  .site-footer .brand-logo img {
+  .site-header .brand-logo img {
     height: 38px !important;
     min-height: 38px !important;
     max-height: 38px !important;
+  }
+  .site-footer .brand-logo img {
+    height: 48px !important;
+    min-height: 48px !important;
+    max-height: 48px !important;
   }
   .brand-logo-text {
     font-size: 0.65rem !important;
@@ -1545,6 +1549,15 @@ button {
     padding: 0 1.5rem !important;
   }
 }
+
+/* Make footer logo slightly larger on desktop */
+.site-footer .brand-logo img {
+  height: 76px !important;
+  min-height: 76px !important;
+  max-height: 76px !important;
+  transition: all var(--transition-medium);
+}
+
 
 /* ==========================================================================
    SMOOTH PAGE LOAD TRANSITIONS
