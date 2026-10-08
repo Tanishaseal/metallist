@@ -18,6 +18,8 @@ function initHeader() {
   if (!header) return;
 
   let lastScrollY = window.scrollY;
+  const delta = 5; // minimum scroll distance before triggering
+
   const onScroll = () => {
     const currentScrollY = window.scrollY;
     
@@ -28,16 +30,20 @@ function initHeader() {
       header.classList.remove('scrolled');
     }
 
-    // Hide header on scroll down, show on scroll up (mobile & desktop)
-    if (currentScrollY > lastScrollY && currentScrollY > 100) {
-      // Scrolling down
-      header.style.transform = 'translateY(-100%)';
-    } else {
-      // Scrolling up
-      header.style.transform = 'translateY(0)';
+    // Don't hide if drawer is open
+    const isDrawerOpen = header.classList.contains('drawer-open');
+
+    // Hide header on scroll down, show on scroll up
+    if (Math.abs(currentScrollY - lastScrollY) > delta) {
+      if (currentScrollY > lastScrollY && currentScrollY > 100 && !isDrawerOpen) {
+        // Scrolling down
+        header.style.transform = 'translateY(-100%)';
+      } else {
+        // Scrolling up (or drawer is open)
+        header.style.transform = 'translateY(0)';
+      }
+      lastScrollY = currentScrollY;
     }
-    
-    lastScrollY = currentScrollY;
   };
 
   window.addEventListener('scroll', onScroll, { passive: true });
