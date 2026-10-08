@@ -187,18 +187,22 @@ function initProjectMap() {
     detailsPanel.style.overflowY = 'auto';
     detailsPanel.style.padding = '1.5rem';
     detailsPanel.style.display = 'flex';
+    detailsPanel.style.position = 'relative';
     detailsPanel.style.flexDirection = 'column';
     detailsPanel.style.justifyContent = 'center';
 
+    const legendHTML = `
+      <div style="position: absolute; top: 1rem; right: 1rem; display: flex; align-items: center; justify-content: center; gap: 0.4rem; font-size: 0.8rem; font-weight: 700; color: #374151; background: rgba(255,255,255,0.7); padding: 0.3rem 0.75rem; border-radius: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); z-index: 10;">
+        <div style="width: 10px; height: 10px; background-color: #10B981; border-radius: 50%; border: 1.5px solid #FFF; box-shadow: 0 0 0 1.5px rgba(16, 185, 129, 0.4);"></div>
+        <span>Live Project</span>
+      </div>
+    `;
+
     if (projsToShow.length === 0) {
-      detailsPanel.innerHTML = `
+      detailsPanel.innerHTML = legendHTML + `
         <div style="height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; color: #4b5563; font-size: 1.1rem; padding: 2rem; flex-direction: column;">
           <h3 style="font-size: 1.4rem; font-weight: 800; color: #000; margin-bottom: 1rem; font-family: var(--font-heading);">Explore Our Projects</h3>
-          <p style="margin-bottom: 2rem;">Tap on a particular project or location from the map or sidebar to check the details.</p>
-          <div style="background: rgba(255,255,255,0.6); padding: 0.75rem 1.25rem; border-radius: 30px; display: flex; align-items: center; justify-content: center; gap: 0.75rem; font-size: 0.95rem; font-weight: 800; color: #374151; margin-top: auto;">
-            <div style="width: 14px; height: 14px; background-color: #10B981; border-radius: 50%; border: 2px solid #FFF; box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.4);"></div>
-            <span>= Live Project</span>
-          </div>
+          <p>Tap on a particular project or location from the map or sidebar to check the details.</p>
         </div>
       `;
       return;
@@ -223,7 +227,7 @@ function initProjectMap() {
       `;
     });
     
-    detailsPanel.innerHTML = html;
+    detailsPanel.innerHTML = legendHTML + html;
   }
 
   function updateMapBounds() {
