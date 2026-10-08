@@ -17,12 +17,27 @@ function initHeader() {
   const header = document.querySelector('.site-header');
   if (!header) return;
 
+  let lastScrollY = window.scrollY;
   const onScroll = () => {
-    if (window.scrollY > 40) {
+    const currentScrollY = window.scrollY;
+    
+    // Add scrolled class for background change
+    if (currentScrollY > 40) {
       header.classList.add('scrolled');
     } else {
       header.classList.remove('scrolled');
     }
+
+    // Hide header on scroll down, show on scroll up (mobile & desktop)
+    if (currentScrollY > lastScrollY && currentScrollY > 100) {
+      // Scrolling down
+      header.style.transform = 'translateY(-100%)';
+    } else {
+      // Scrolling up
+      header.style.transform = 'translateY(0)';
+    }
+    
+    lastScrollY = currentScrollY;
   };
 
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -39,13 +54,16 @@ function initMobileNav() {
 
   toggleBtn.addEventListener('click', () => {
     const isOpen = drawer.classList.contains('open');
+    const header = document.querySelector('.site-header');
     if (isOpen) {
       drawer.classList.remove('open');
       toggleBtn.classList.remove('is-active');
+      if (header) header.classList.remove('drawer-open');
       document.body.style.overflow = '';
     } else {
       drawer.classList.add('open');
       toggleBtn.classList.add('is-active');
+      if (header) header.classList.add('drawer-open');
       document.body.style.overflow = 'hidden';
     }
   });
@@ -53,8 +71,10 @@ function initMobileNav() {
   // Close when clicking links
   drawer.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => {
+      const header = document.querySelector('.site-header');
       drawer.classList.remove('open');
       toggleBtn.classList.remove('is-active');
+      if (header) header.classList.remove('drawer-open');
       document.body.style.overflow = '';
     });
   });
