@@ -160,23 +160,23 @@ button {
 }
 
 .site-header.drawer-open {
-  background: #0F172A !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
+  background: #ffffff !important;
+  border-bottom: 1px solid #E2E8F0 !important;
 }
 
-/* Force light logo, white text, and white toggle when drawer is open */
+/* Force dark logo, dark text, and dark toggle when drawer is open (because header is white) */
 .site-header.drawer-open .brand-logo .logo-dark {
-  display: none !important;
+  display: block !important;
 }
 .site-header.drawer-open .brand-logo .logo-light {
-  display: block !important;
+  display: none !important;
 }
 .site-header.drawer-open .brand-fallback-text,
 .site-header.drawer-open .brand-logo-text {
-  color: #FFFFFF !important;
+  color: #0F172A !important;
 }
 .site-header.drawer-open .mobile-toggle span {
-  background-color: #FFFFFF !important;
+  background-color: #0F172A !important;
 }
 
 .site-header.header-hidden {
