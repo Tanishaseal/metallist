@@ -1,0 +1,623 @@
+/* ==========================================================================
+   METALLIST CONSULTANTS - INTERACTIVE MAP STYLESHEET
+   SmsConsulting-style interactive map with white base & dynamic right details
+   ========================================================================== */
+
+.projects-interactive-section {
+  position: relative;
+  background: var(--color-bg-grey);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  padding: 4.5rem 0 6rem 0;
+}
+
+/* Category Filter Bar */
+.map-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+
+.map-filter-btn {
+  background: rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  color: var(--color-text-muted);
+  padding: 0.55rem 1.25rem;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.map-filter-btn:hover {
+  background: rgba(0, 0, 0, 0.1);
+  color: var(--color-text-main);
+  border-color: rgba(0, 0, 0, 0.25);
+}
+
+.map-filter-btn.active {
+  background: var(--color-primary);
+  color: #FFFFFF;
+  border-color: var(--color-primary);
+  box-shadow: 0 4px 15px rgba(229, 46, 45, 0.35);
+}
+
+/* Two-column layout: Left = White-base Map, Right = Interactive Details Card */
+.map-layout-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 2.5rem;
+  align-items: stretch;
+}
+
+@media (max-width: 1024px) {
+  .map-layout-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   WHITE BASE MAP CONTAINER
+   Contrasting cleanly with Metalist red logo and dark surroundings
+   ========================================================================== */
+.map-card-wrapper {
+  background: #FFFFFF;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #E2E8F0;
+  display: flex;
+  flex-direction: column;
+  min-height: 640px;
+}
+
+.map-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.map-header-title {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0F172A;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.map-header-title img {
+  height: 28px;
+  width: auto;
+}
+
+.map-legend {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.legend-dot.hq {
+  background: var(--color-primary);
+  box-shadow: 0 0 8px rgba(229, 46, 45, 0.6);
+}
+
+.legend-dot.project {
+  background: #1E293B;
+}
+
+.legend-dot.ongoing {
+  background: #0EA5E9;
+}
+
+/* Map Canvas Container */
+.map-canvas-container {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 520px;
+  background: radial-gradient(circle at center, #FFFFFF 0%, #FFFBF2 50%, #FFEFD6 100%);
+  border-radius: var(--radius-md);
+  border: 1px solid #FFE4B5;
+  overflow: hidden;
+}
+
+/* SVG Map element */
+.india-svg-map {
+  width: 100%;
+  max-width: 540px;
+  height: auto;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.08));
+}
+
+.map-state-path {
+  fill: #FFFFFF;
+  stroke: #CBD5E1;
+  stroke-width: 1.2;
+  transition: fill var(--transition-fast), stroke var(--transition-fast);
+}
+
+.map-state-path:hover {
+  fill: #F1F5F9;
+  stroke: #94A3B8;
+}
+
+/* Pins on Map */
+.map-marker-pin {
+  position: absolute;
+  transform: translate(-50%, -100%) scale(var(--inverse-scale, 1));
+  cursor: pointer;
+  z-index: 10;
+  transition: transform var(--transition-fast), z-index var(--transition-fast);
+}
+
+.map-marker-pin:hover,
+.map-marker-pin.active {
+  transform: translate(-50%, -115%) scale(calc(var(--inverse-scale, 1) * 1.2));
+  z-index: 50;
+}
+
+.pin-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: #1E293B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  border: 2px solid #FFFFFF;
+  transition: all var(--transition-fast);
+}
+
+.pin-icon::after {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  transform: rotate(45deg);
+}
+
+/* HQ Pin special styling */
+.map-marker-pin.is-hq .pin-icon {
+  background: var(--color-primary);
+  box-shadow: 0 4px 15px rgba(229, 46, 45, 0.6);
+}
+
+/* Ongoing Pin special styling */
+.map-marker-pin.is-ongoing .pin-icon {
+  background: #0284C7;
+}
+
+.map-marker-pin.is-ongoing .pin-icon::after {
+  background: #E0F2FE;
+}
+
+/* Hover Pulse Ring */
+.map-marker-pin::before {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.25);
+  filter: blur(1px);
+}
+
+.map-marker-pin.active .pin-icon {
+  background: var(--color-primary);
+}
+
+.map-marker-pin .pin-pulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(229, 46, 45, 0.35);
+  pointer-events: none;
+  animation: markerPulse 2s infinite ease-out;
+  opacity: 0;
+}
+
+.map-marker-pin:hover .pin-pulse,
+.map-marker-pin.active .pin-pulse,
+.map-marker-pin.is-hq .pin-pulse {
+  opacity: 1;
+}
+
+@keyframes markerPulse {
+  0% { transform: translate(-50%, -50%) scale(0.6); opacity: 0.9; }
+  100% { transform: translate(-50%, -50%) scale(2.2); opacity: 0; }
+}
+
+/* Tooltip on pin hover */
+.pin-tooltip {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  background: #0F172A;
+  color: #FFFFFF;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--transition-fast);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  z-index: 100;
+}
+
+.pin-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 4px solid transparent;
+  border-top-color: #0F172A;
+}
+
+.map-marker-pin:hover .pin-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(-12px);
+}
+
+/* ==========================================================================
+   RIGHT SIDE: DYNAMIC PROJECT DETAILS PANEL (smsconsulting style)
+   ========================================================================== */
+.map-details-card {
+  background: #F59E0B; /* Orange background */
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 2.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+  min-height: 640px;
+}
+
+.map-details-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-primary) 0%, #FF6B6A 100%);
+}
+
+.project-details-content {
+  animation: fadeInDetail 0.35s ease-out;
+}
+
+@keyframes fadeInDetail {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.detail-top-badges {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.detail-category-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: rgba(229, 46, 45, 0.15);
+  color: var(--color-primary-light);
+  border: 1px solid rgba(229, 46, 45, 0.3);
+}
+
+.detail-status-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #10B981;
+  background: rgba(16, 185, 129, 0.1);
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-sm);
+}
+
+.detail-status-badge.is-ongoing {
+  color: #38BDF8;
+  background: rgba(56, 189, 248, 0.1);
+}
+
+.detail-client-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #000000;
+  margin-bottom: 0.35rem;
+}
+
+.detail-project-title {
+  font-family: var(--font-heading);
+  font-size: 1.65rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #000000;
+  margin-bottom: 1rem;
+}
+
+.detail-location-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #1E293B;
+  font-weight: 600;
+  font-size: 0.875rem;
+  margin-bottom: 1.5rem;
+}
+
+.detail-location-pill svg {
+  width: 16px;
+  height: 16px;
+  color: #000000;
+}
+
+.detail-scope-box {
+  background: rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.detail-scope-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #000000;
+  margin-bottom: 0.5rem;
+}
+
+.detail-scope-text {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #1E293B;
+  font-weight: 500;
+}
+
+.detail-highlights-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: 2rem;
+}
+
+.detail-highlight-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.875rem;
+  color: #1E293B;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.detail-highlight-item svg {
+  width: 16px;
+  height: 16px;
+  color: #000000;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Card bottom actions */
+.detail-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+  margin-top: auto;
+}
+
+.detail-cta-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: #0F172A;
+  color: #FFFFFF;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: all var(--transition-fast);
+}
+
+.detail-cta-btn:hover {
+  background: var(--color-primary-light);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   3-COLUMN INTERACTIVE MAP (projects.html)
+   ========================================================================== */
+.map-layout-grid-3col {
+  display: grid;
+  grid-template-columns: 220px 1fr 340px;
+  gap: 1.5rem;
+  align-items: stretch;
+  height: 75vh;
+  min-height: 560px;
+  max-height: 800px;
+  width: 100%;
+  max-width: 100%;
+}
+
+@media (max-width: 1024px) {
+  .map-layout-grid-3col {
+    grid-template-columns: 1fr;
+    grid-template-rows: 400px 500px 400px;
+    height: auto;
+    max-height: none;
+  }
+}
+
+/* Left Sidebar List */
+.map-sidebar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-right: 1rem;
+  border-right: 1px solid rgba(0,0,0,0.08);
+  height: 100%;
+  overflow-y: auto;
+}
+
+.map-location-item {
+  padding: 1rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  border-left: 2px solid transparent;
+  color: var(--color-text-muted);
+}
+
+.map-location-item:hover {
+  background: rgba(0,0,0,0.03);
+  color: var(--color-text-main);
+}
+
+.map-location-item.active {
+  border-left-color: #F59E0B; /* Orange */
+  background: rgba(245, 158, 11, 0.08);
+  color: #0F172A;
+  font-weight: 700;
+}
+
+.map-location-item-title {
+  font-size: 1.05rem;
+  font-weight: inherit;
+  margin-bottom: 0.2rem;
+}
+
+.map-location-item-subtitle {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.8;
+}
+
+/* Center Map Base & Sparkling Dots */
+.india-base-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0.95;
+  filter: drop-shadow(0 0 15px rgba(245, 158, 11, 0.5)) drop-shadow(0 0 35px rgba(245, 158, 11, 0.25));
+}
+
+.sparkle-dot-container {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  z-index: 10;
+}
+
+.sparkle-dot-core {
+  width: 10px;
+  height: 10px;
+  background-color: #F59E0B; /* Orange */
+  border-radius: 50%;
+  box-shadow: 0 0 10px #F59E0B, 0 0 20px #F59E0B;
+  position: relative;
+  z-index: 2;
+  transition: transform var(--transition-fast);
+}
+
+.sparkle-dot-container:hover .sparkle-dot-core {
+  transform: scale(2);
+  background-color: #FFFFFF;
+  border: 3px solid #000000;
+  box-shadow: 0 0 15px rgba(0,0,0,0.5), 0 0 30px #F59E0B;
+  z-index: 50;
+}
+
+.sparkle-dot-container.active .sparkle-dot-core {
+  transform: scale(1.5);
+  background-color: #FFB020;
+}
+
+/* Sparkle Animation Rings */
+.sparkle-dot-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(245, 158, 11, 0.4);
+  width: 30px;
+  height: 30px;
+  animation: sparkle-pulse 2s infinite ease-in-out;
+  pointer-events: none;
+}
+
+.sparkle-dot-ring:nth-child(2) {
+  animation-delay: 1s;
+  width: 45px;
+  height: 45px;
+  background: rgba(245, 158, 11, 0.2);
+}
+
+@keyframes sparkle-pulse {
+  0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0.8; }
+  100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+}

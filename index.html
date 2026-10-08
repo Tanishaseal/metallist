@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Metalist Consultants — India's Leading Metallurgical Engineering & Project Management Consultancy. 130+ projects, $450M+ managed. We Belong Where Metal Does.">
+  <title>Metalist Consultants | We Belong Where Metal Does | Engineering & PMC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/carousel.css">
+</head>
+
+<body>
+
+  <!-- ================= SITE HEADER ================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Metalist Home" style="margin-top: 10px;">
+        <img src="assets/img/logo_dark.png" alt="Metalist Consultants" class="logo-dark">
+        <img src="assets/img/logo_white.png" alt="Metalist Consultants" class="logo-light">
+        <div class="brand-logo-text">Metalist Consultants Private Limited</div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="main-nav" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="projects.html" class="nav-link">Projects</a>
+        <a href="team.html" class="nav-link">Our Team</a>
+        <a href="services.html" class="nav-link">Our Services</a>
+        <a href="contact.html" class="nav-link">Contact Us</a>
+        <a href="faq.html" class="nav-link">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="mobile-toggle" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="index.html" class="mobile-nav-link active">1. Home</a>
+      <a href="about.html" class="mobile-nav-link">2. About Us</a>
+      <a href="projects.html" class="mobile-nav-link">3. Projects & Map</a>
+      <a href="team.html" class="mobile-nav-link">4. Our Team</a>
+      <a href="services.html" class="mobile-nav-link">5. Our Services</a>
+      <a href="contact.html" class="mobile-nav-link">6. Contact Us</a>
+      <a href="faq.html" class="mobile-nav-link">7. FAQ</a>
+      <div style="margin-top: 1.5rem;">
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main>
+
+    <!-- 1. HERO SECTION WITH VIDEO BACKGROUND -->
+    <section class="bechtel-hero" id="hero">
+      <div class="hero-media">
+        <video class="hero-media-video" autoplay loop muted playsinline
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; filter: contrast(1.15) saturate(1.2) brightness(1.1);">
+          <source src="header2.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="container" style="position: relative; z-index: 10;">
+        <div class="hero-content-wrapper"
+          style="display: flex; justify-content: flex-start; align-items: center; width: 100%; max-width: 1140px; margin: 0 auto; padding-left: 12%; gap: 2rem;">
+          <!-- Hero Text & CTA -->
+          <div class="hero-text-col" style="flex: 1; max-width: 650px;">
+
+            <h1 class="hero-title">WE BELONG WHERE METAL DOES</h1>
+            <p class="hero-subtitle">
+              From Inception To Production To Customers ... We Manage Everything in Metal Industry.
+            </p>
+
+          </div>
+        </div>
+      </div>
+      <div style="position: absolute; bottom: 1.5rem; left: 0; width: 100%; z-index: 20;">
+        <style>
+          .client-marquee-container {
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            padding: 1.5rem 0 0 0;
+            position: relative;
+          }
+
+          .client-marquee-container::before,
+          .client-marquee-container::after {
+            display: none !important;
+          }
+
+          .client-marquee-track {
+            display: flex;
+            gap: 1.5rem;
+            width: max-content;
+            animation: scrollClients 45s linear infinite;
+          }
+
+          .client-marquee-track:hover {
+            animation-play-state: paused;
+          }
+
+          @keyframes scrollClients {
+            0% {
+              transform: translateX(0);
+            }
+
+            100% {
+              transform: translateX(calc(-50% - 0.75rem));
+            }
+          }
+
+          .marquee-logo-item {
+            flex: 0 0 150px;
+            height: 100px;
+            background: #ffffff;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 0.4rem 0.4rem;
+            text-align: center;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+            user-select: none;
+            box-sizing: border-box;
+          }
+
+          .marquee-logo-item:hover {
+            transform: translateY(-5px);
+            border-color: #d92727;
+            box-shadow: 0 10px 24px rgba(217, 39, 39, 0.08);
+          }
+
+          .marquee-logo-wrapper {
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            margin-bottom: 0.2rem;
+          }
+
+          .marquee-logo-wrapper img {
+            max-width: 130px;
+            max-height: 50px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+          }
+
+          .marquee-logo-item:hover .marquee-logo-wrapper img {
+            transform: scale(1.04);
+          }
+
+          .marquee-name {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #111827;
+            margin: 0;
+            line-height: 1.3;
+          }
+        </style>
+        <div class="client-marquee-container">
+          <div class="client-marquee-track">
+            <!-- First Set -->
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/lalbaba.png" alt="Lalbaba">
+              </div>
+              <div class="marquee-name">Lalbaba</div>
+            </div>
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/arora_steel.png" alt="Arora Iron & Steel">
+              </div>
+              <div class="marquee-name">Arora Iron & Steel</div>
+            </div>
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/welspun.png" alt="Welspun Group">
+              </div>
+              <div class="marquee-name">Welspun Group</div>
+            </div>
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/sail.png" alt="SAIL">
+              </div>
+              <div class="marquee-name">SAIL</div>
+            </div>
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/hindustan_zinc.png" alt="Hindustan Zinc">
+              </div>
+              <div class="marquee-name">Hindustan Zinc</div>
+            </div>
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/electrosteel.png" alt="Electrosteel">
+              </div>
+              <div class="marquee-name">Electrosteel</div>
+            </div>
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/arjas_steel.png" alt="Arjas Steel">
+              </div>
+              <div class="marquee-name">Arjas Steel</div>
+            </div>
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/rinl_vizag.png" alt="RINL Vizag">
+              </div>
+              <div class="marquee-name">RINL Vizag</div>
+            </div>
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/shyam_steel.png" alt="Shyam Steel">
+              </div>
+              <div class="marquee-name">Shyam Steel</div>
+            </div>
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/sunflag_steel.png" alt="Sun Flag Steel">
+              </div>
+              <div class="marquee-name">Sun Flag Steel</div>
+            </div>
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/shyam_metalics.png" alt="Shyam Metalics">
+              </div>
+              <div class="marquee-name">Shyam Metalics</div>
+            </div>
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/kec_international.png" alt="KEC International">
+              </div>
+              <div class="marquee-name">KEC International</div>
+            </div>
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/tata_steel.png" alt="Tata Steel">
+              </div>
+              <div class="marquee-name">Tata Steel</div>
+            </div>
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/vedanta_balco.png" alt="BALCO (Vedanta)">
+              </div>
+              <div class="marquee-name">BALCO (Vedanta)</div>
+            </div>
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/rungta_group.png" alt="Rungta Group">
+              </div>
+              <div class="marquee-name">Rungta Group</div>
+            </div>
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/jsw_steel.png" alt="JSW Steel">
+              </div>
+              <div class="marquee-name">JSW Steel</div>
+            </div>
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/sbi.png" alt="State Bank of India">
+              </div>
+              <div class="marquee-name">State Bank of India</div>
+            </div>
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/suryadev.png" alt="Suryadev Alloys">
+              </div>
+              <div class="marquee-name">Suryadev Alloys</div>
+            </div>
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/kj_steel.png" alt="KJ Steel">
+              </div>
+              <div class="marquee-name">KJ Steel</div>
+            </div>
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/ajar_amar.png" alt="Ajar Amar Steel">
+              </div>
+              <div class="marquee-name">Ajar Amar Steel</div>
+            </div>
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/nirmal.png" alt="Nirmal Group">
+              </div>
+              <div class="marquee-name">Nirmal Group</div>
+            </div>
+            <!-- Second Set -->
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/lalbaba.png" alt="Lalbaba">
+              </div>
+              <div class="marquee-name">Lalbaba</div>
+            </div>
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/arora_steel.png" alt="Arora Iron & Steel">
+              </div>
+              <div class="marquee-name">Arora Iron & Steel</div>
+            </div>
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/welspun.png" alt="Welspun Group">
+              </div>
+              <div class="marquee-name">Welspun Group</div>
+            </div>
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/sail.png" alt="SAIL">
+              </div>
+              <div class="marquee-name">SAIL</div>
+            </div>
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/hindustan_zinc.png" alt="Hindustan Zinc">
+              </div>
+              <div class="marquee-name">Hindustan Zinc</div>
+            </div>
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/electrosteel.png" alt="Electrosteel">
+              </div>
+              <div class="marquee-name">Electrosteel</div>
+            </div>
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/arjas_steel.png" alt="Arjas Steel">
+              </div>
+              <div class="marquee-name">Arjas Steel</div>
+            </div>
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/rinl_vizag.png" alt="RINL Vizag">
+              </div>
+              <div class="marquee-name">RINL Vizag</div>
+            </div>
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/shyam_steel.png" alt="Shyam Steel">
+              </div>
+              <div class="marquee-name">Shyam Steel</div>
+            </div>
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/sunflag_steel.png" alt="Sun Flag Steel">
+              </div>
+              <div class="marquee-name">Sun Flag Steel</div>
+            </div>
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/shyam_metalics.png" alt="Shyam Metalics">
+              </div>
+              <div class="marquee-name">Shyam Metalics</div>
+            </div>
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/kec_international.png" alt="KEC International">
+              </div>
+              <div class="marquee-name">KEC International</div>
+            </div>
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/tata_steel.png" alt="Tata Steel">
+              </div>
+              <div class="marquee-name">Tata Steel</div>
+            </div>
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/vedanta_balco.png" alt="BALCO (Vedanta)">
+              </div>
+              <div class="marquee-name">BALCO (Vedanta)</div>
+            </div>
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/rungta_group.png" alt="Rungta Group">
+              </div>
+              <div class="marquee-name">Rungta Group</div>
+            </div>
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/jsw_steel.png" alt="JSW Steel">
+              </div>
+              <div class="marquee-name">JSW Steel</div>
+            </div>
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/sbi.png" alt="State Bank of India">
+              </div>
+              <div class="marquee-name">State Bank of India</div>
+            </div>
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/suryadev.png" alt="Suryadev Alloys">
+              </div>
+              <div class="marquee-name">Suryadev Alloys</div>
+            </div>
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/kj_steel.png" alt="KJ Steel">
+              </div>
+              <div class="marquee-name">KJ Steel</div>
+            </div>
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/ajar_amar.png" alt="Ajar Amar Steel">
+              </div>
+              <div class="marquee-name">Ajar Amar Steel</div>
+            </div>
+            <div class="marquee-logo-item">
+              <div class="marquee-logo-wrapper">
+                <img src="assets/img/clients/nirmal.png" alt="Nirmal Group">
+              </div>
+              <div class="marquee-name">Nirmal Group</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. METRICS BANNER -->
+    <section class="metrics-banner" style="padding: 1.5rem 0;">
+      <div class="container" style="max-width: 100%; margin: 0; padding: 0 4rem;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;">
+          <div class="metrics-grid" style="flex: 0 0 62%; max-width: 62%; margin: 0;">
+            <div class="metric-item">
+              <div class="metric-val">2011</div>
+              <div class="metric-label">Year Founded</div>
+              <div class="metric-sub">Headquartered in Kolkata, India</div>
+            </div>
+            <div class="metric-item">
+              <div class="metric-val">120+</div>
+              <div class="metric-label">Specialist Engineers</div>
+              <div class="metric-sub">Multidisciplinary technical force</div>
+            </div>
+            <div class="metric-item">
+              <div class="metric-val">~130+</div>
+              <div class="metric-label">Projects Handled</div>
+              <div class="metric-sub">Till 2026 across Metals & Minerals</div>
+            </div>
+            <div class="metric-item">
+              <div class="metric-val">~$450M</div>
+              <div class="metric-label">Cumulative Project Value</div>
+              <div class="metric-sub">USD managed from inception to plant</div>
+            </div>
+            <div class="metric-item">
+              <div class="metric-val">15–2000</div>
+              <div class="metric-label">Cr Project Range (INR)</div>
+              <div class="metric-sub">CAPEX & OPEX strategic initiatives</div>
+            </div>
+          </div>
+          <div id="metrics-future-content" style="flex: 0 0 25%; max-width: 25%;">
+            <div class="live-projects-container" style="position: relative;">
+              <h4 class="live-projects-title" style="justify-content: center; text-align: center; margin-bottom: 1rem;">
+                <span style="color:#10B981; animation: live-pulse 2s infinite;">Live</span> <span
+                  style="color: var(--color-heading); margin-left: 5px;">Projects</span>
+                <span class="pulsing-live-dot-inline"
+                  style="color:#10B981; font-size:0.6em; margin-left: 5px; vertical-align: middle;">●</span>
+              </h4>
+              <button id="lpPrevBtn" class="lp-arrow lp-prev" aria-label="Previous">&lsaquo;</button>
+              <button id="lpNextBtn" class="lp-arrow lp-next" aria-label="Next">&rsaquo;</button>
+              <div class="lp-carousel-wrapper" style="width: 85%; margin: 0 auto; padding-top: 0.5rem;">
+                <div class="lp-carousel" id="lpCarousel">
+
+                  <div class="lp-card" onclick="window.location.href='projects.html?id=16_8'">
+                    <div class="lp-card-content">
+                      <div class="lp-card-logo">
+                        <img src="assets/img/clients/suryadev.png" alt="Suryadev Alloys and Power">
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="lp-card" onclick="window.location.href='projects.html?id=18_4'">
+                    <div class="lp-card-content">
+                      <div class="lp-card-logo">
+                        <img src="assets/img/clients/shyam_steel.png" alt="Shyam Steel">
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="lp-card" onclick="window.location.href='projects.html?id=add_4'">
+                    <div class="lp-card-content">
+                      <div class="lp-card-logo">
+                        <img src="assets/img/clients/lalbaba.png" alt="Lal Baba Engineering">
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="lp-card" onclick="window.location.href='projects.html?id=18_6'">
+                    <div class="lp-card-content">
+                      <div class="lp-card-logo">
+                        <img src="assets/img/clients/tata_steel.png" alt="Tata Steel">
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="lp-card" onclick="window.location.href='projects.html?id=16_7'">
+                    <div class="lp-card-content">
+                      <div class="lp-card-logo">
+                        <img src="assets/img/clients/facor.png" alt="Facor">
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="lp-card" onclick="window.location.href='projects.html?id=18_5'">
+                    <div class="lp-card-content">
+                      <div class="lp-card-logo">
+                        <img src="assets/img/clients/rungta_group.png" alt="Rungta Mines">
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+                <div class="lp-pagination" style="display: flex; justify-content: center; gap: 8px; margin-top: 1rem;">
+                  <div class="lp-dot active"></div>
+                  <div class="lp-dot"></div>
+                  <div class="lp-dot"></div>
+                  <div class="lp-dot"></div>
+                  <div class="lp-dot"></div>
+                  <div class="lp-dot"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CONSULTANCY OVERVIEW / WHO WE ARE -->
+    <section class="section-padding section-white">
+      <div class="container">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;">
+          <div>
+            <span class="section-tag">CONSULTANCY WITH A DIFFERENCE</span>
+            <h2 class="section-title" style="margin-bottom: 1.25rem;">Transforming Metal, Materials & Minerals Industry
+            </h2>
+            <p style="color: var(--color-text-muted); font-size: 1.05rem; line-height: 1.75; margin-bottom: 1.5rem;">
+              Metalist Consultants Private Limited is a leading engineering consulting firm providing a strategic,
+              flexible, innovative, and hands-on approach in delivering engineering and management consultancy services
+              for clients ranging from mining to market.
+            </p>
+            <p style="color: var(--color-text-muted); font-size: 1.05rem; line-height: 1.75; margin-bottom: 2.5rem;">
+              Our network of experienced professionals works on the industry's toughest challenges — with team
+              leadership from SAIL, TATA STEEL, JSW, JSPL, Siemens, L&T and more.
+            </p>
+            <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
+              <a href="about.html" class="btn-primary">About Metalist</a>
+            </div>
+          </div>
+          <div>
+            <img src="assets/img/metalimage.png" alt="Metalist Site Engineering and Plant Construction"
+              style="width: 100%; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); object-fit: cover;">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SERVICES OVERVIEW -->
+    <section class="section-padding section-grey">
+      <div class="container">
+        <div class="section-header"
+          style="text-align: center; max-width: 720px; margin-left: auto; margin-right: auto;">
+          <span class="section-tag">SECTOR EXPERTISE</span>
+          <h2 class="section-title">Sectors We Serve</h2>
+          <p class="section-desc" style="margin-left: auto; margin-right: auto;">From primary iron & steel to
+            non-ferrous metals, mining, and Industry 4.0 digital transformation.</p>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem;">
+          <div class="card-dark" style="text-align: center;">
+            <div style="font-size: 2.5rem; margin-bottom: 1rem;">🔥</div>
+            <h3
+              style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; color: var(--color-text-main); margin-bottom: 0.75rem;">
+              Iron & Steel</h3>
+            <p style="color: var(--color-text-muted); font-size: 0.9rem; line-height: 1.6;">Coke, blast furnace, EAF,
+              BOF, rolling mills, wire drawing, bright bars, and processing lines.</p>
+          </div>
+          <div class="card-dark" style="text-align: center;">
+            <div style="font-size: 2.5rem; margin-bottom: 1rem;">🏗️</div>
+            <h3
+              style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; color: var(--color-text-main); margin-bottom: 0.75rem;">
+              Engineering and PMC</h3>
+            <p style="color: var(--color-text-muted); font-size: 0.9rem; line-height: 1.6;">End-to-end engineering,
+              procurement, construction management, and project commissioning.</p>
+          </div>
+          <div class="card-dark" style="text-align: center;">
+            <div style="font-size: 2.5rem; margin-bottom: 1rem;">📈</div>
+            <h3
+              style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; color: var(--color-text-main); margin-bottom: 0.75rem;">
+              Operational Excellence</h3>
+            <p style="color: var(--color-text-muted); font-size: 0.9rem; line-height: 1.6;">Plant audits, process
+              benchmarking, cost & energy optimization, maintenance service, and turnaround strategy.</p>
+          </div>
+        </div>
+        <div style="text-align: center; margin-top: 2.5rem;">
+          <a href="services.html" class="btn-primary">View All Services ↗</a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 6. CLIENTS STRIP -->
+
+
+
+
+
+
+
+
+
+  </main>
+
+  <!-- ================= SITE FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo" style="margin-bottom: 0; margin-left: 10px;">
+            <img src="assets/img/logo_white.png" alt="Metalist Consultants">
+          </a>
+          <p style="margin-top: 0; margin-bottom: 0.2rem; color: #FFFFFF;">Metalist Consultants Private Limited</p>
+          <div style="font-weight: 700; color: #E52E2D; font-size: 1.4rem; letter-spacing: 0.5px; margin-top: 4.5rem; white-space: nowrap;">
+            "We Belong Where Metal Does"
+          </div>
+        </div>
+        <div>
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="team.html">Our Team</a></li>
+            <li><a href="services.html">Our Services</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Contact Us</h4>
+          <div class="footer-contact-item">
+            <div style="color: rgba(255, 255, 255, 0.7); line-height: 1.6;">Plot: BC 193, Street No. 103, Action Area
+              1B<br>New Town, Kolkata 700163<br>West Bengal, India</div>
+          </div>
+          <div class="footer-contact-item" style="margin-top: 1rem; color: rgba(255, 255, 255, 0.7); line-height: 1.6;">
+            Email: contact@metalist.co.in<br>
+            Phone: +91-33-48111803 / 793
+          </div>
+        </div>
+      </div>
+      <div
+        style="margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; color: var(--color-text-dim); font-size: 0.85rem;">
+        &copy; 2026 Metalist Consultants Pvt. Ltd. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Core Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/carousel.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const carousel = document.getElementById('lpCarousel');
+      if (carousel) {
+        const cards = carousel.querySelectorAll('.lp-card');
+        const dots = document.querySelectorAll('.lp-dot');
+        let currentIndex = 0;
+        let timer = null;
+
+        function showSlide(index) {
+          currentIndex = index;
+          cards.forEach((c, i) => c.classList.toggle('active', i === index));
+          dots.forEach((d, i) => d.classList.toggle('active', i === index));
+          carousel.style.transform = `translateX(-${index * 100}%)`;
+          void carousel.offsetWidth;
+        }
+
+        function nextSlide() {
+          currentIndex = (currentIndex + 1) % cards.length;
+          showSlide(currentIndex);
+        }
+
+        function prevSlide() {
+          currentIndex = (currentIndex - 1 + cards.length) % cards.length;
+          showSlide(currentIndex);
+        }
+
+        function startAutoPlay() {
+          stopAutoPlay();
+          timer = setInterval(nextSlide, 3000);
+        }
+
+        function stopAutoPlay() {
+          if (timer) clearInterval(timer);
+        }
+
+        dots.forEach((dot, idx) => {
+          dot.style.cursor = 'pointer';
+          dot.addEventListener('click', () => {
+            showSlide(idx);
+            startAutoPlay();
+          });
+        });
+
+        const prevBtn = document.getElementById('lpPrevBtn');
+        const nextBtn = document.getElementById('lpNextBtn');
+        if (prevBtn) {
+          prevBtn.addEventListener('click', () => {
+            prevSlide();
+            startAutoPlay();
+          });
+        }
+        if (nextBtn) {
+          nextBtn.addEventListener('click', () => {
+            nextSlide();
+            startAutoPlay();
+          });
+        }
+
+        const wrapper = carousel.closest('.lp-carousel-wrapper');
+        if (wrapper) {
+          wrapper.addEventListener('mouseenter', stopAutoPlay);
+          wrapper.addEventListener('mouseleave', startAutoPlay);
+        }
+
+        if (cards.length > 0) {
+          showSlide(0);
+          startAutoPlay();
+        }
+      }
+    });
+  </script>
+</body>
+
+</html>

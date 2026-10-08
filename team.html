@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Team | Metalist Consultants</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/team.css">
+</head>
+<body>
+
+  <!-- ================= SITE HEADER ================= -->
+  <header class="site-header header-light" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Metalist Home" style="margin-top: 10px;">
+        <img src="assets/img/logo_dark.png" alt="Metalist Consultants" class="logo-dark">
+        <img src="assets/img/logo_white.png" alt="Metalist Consultants" class="logo-light">
+        <div class="brand-logo-text">Metalist Consultants Private Limited</div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="main-nav" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="projects.html" class="nav-link">Projects</a>
+        <a href="team.html" class="nav-link active">Our Team</a>
+        <a href="services.html" class="nav-link">Our Services</a>
+        <a href="contact.html" class="nav-link">Contact Us</a>
+        <a href="faq.html" class="nav-link">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="mobile-toggle" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="index.html" class="mobile-nav-link">1. Home</a>
+      <a href="about.html" class="mobile-nav-link">2. About Us</a>
+      <a href="projects.html" class="mobile-nav-link">3. Projects</a>
+      <a href="team.html" class="mobile-nav-link active">4. Our Team</a>
+      <a href="services.html" class="mobile-nav-link">5. Our Services</a>
+      <a href="contact.html" class="mobile-nav-link">6. Contact Us</a>
+      <a href="faq.html" class="mobile-nav-link">7. FAQ</a>
+      <div style="margin-top: 1.5rem;">
+      </div>
+    </div>
+  </header>
+
+  <main style="padding-top: 105px;">
+    <!-- Page Header Image -->
+    <section style="width: 100%; height: 50vh; min-height: 400px; overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center;">
+      <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6); z-index: 1;"></div>
+      <img src="assets/img/image4.png" alt="Metalist Team Engineering Workspace"
+        style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; position: absolute; top: 0; left: 0; z-index: 0;">
+      <div class="container" style="position: relative; z-index: 2; text-align: center;">
+        <h1 style="font-family: var(--font-heading); font-size: clamp(3rem, 6vw, 4.5rem); font-weight: 800; color: #FFFFFF; margin-bottom: 1rem; letter-spacing: -0.02em;">Our Team Members</h1>
+        <p style="color: rgba(255,255,255,0.9); font-size: 1.2rem; max-width: 600px; margin: 0 auto; line-height: 1.6;">Meet Our Team of Multidisciplinary Technical & Strategic Leaders</p>
+      </div>
+    </section>
+
+    <!-- Team Grid Section -->
+    <section class="section-padding section-white" id="team-section" style="padding-top: 3.5rem; padding-bottom: 5rem;">
+      <div class="container">
+        <div style="margin-bottom: 3rem;">
+        </div>
+        <div class="team-grid-container" id="teamGridContainer">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Modal -->
+    <div class="team-modal-overlay" id="teamModalOverlay">
+      <div class="team-modal" id="teamModal">
+        <button class="team-modal-close" id="teamModalClose">&times;</button>
+        <div class="team-modal-content" id="teamModalContent">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo" style="margin-bottom: 0; margin-left: 10px;">
+            <img src="assets/img/logo_white.png" alt="Metalist Consultants">
+          </a>
+          <p style="margin-top: 0; margin-bottom: 0.2rem; color: #FFFFFF;">Metalist Consultants Private Limited</p>
+          <div style="font-weight: 700; color: #E52E2D; font-size: 1.4rem; letter-spacing: 0.5px; margin-top: 4.5rem; white-space: nowrap;">
+            "We Belong Where Metal Does"
+          </div>
+        </div>
+        <div>
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="team.html">Our Team</a></li>
+            <li><a href="services.html">Our Services</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Contact Us</h4>
+          <div class="footer-contact-item">
+            <div style="color: rgba(255, 255, 255, 0.7); line-height: 1.6;">Plot: BC 193, Street No. 103, Action Area 1B<br>New Town, Kolkata 700163<br>West Bengal, India</div>
+          </div>
+          <div class="footer-contact-item" style="margin-top: 1rem; color: rgba(255, 255, 255, 0.7); line-height: 1.6;">
+            Email: contact@metalist.co.in<br>
+            Phone: +91-33-48111803 / 793
+          </div>
+        </div>
+      </div>
+      <div style="margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; color: var(--color-text-dim); font-size: 0.85rem;">
+        &copy; 2026 Metalist Consultants Pvt. Ltd. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/team.js"></script>
+</body>
+</html>
