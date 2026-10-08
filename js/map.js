@@ -21,14 +21,21 @@ function initProjectMap() {
     L.latLng(37.0, 97.5) // NorthEast
   );
 
+  // Determine optimal initial zoom for mobile vs desktop
+  const isMobile = window.innerWidth <= 768;
+  const initialZoom = isMobile ? 4 : 5;
+
   // Initialize Leaflet Map (Centered on India and locked)
   const map = L.map('leafletMap', {
     zoomControl: true,
     scrollWheelZoom: true,
     maxBounds: indiaBounds,
     maxBoundsViscosity: 1.0, // Hard bounce on edges
-    minZoom: 5 // Prevent zooming out to see the whole world
-  }).setView([22.5, 78.9], 5);
+    minZoom: 3.5 // Prevent zooming out to see the whole world, but allow enough for mobile
+  }).setView([22.5, 78.9], initialZoom);
+  
+  // Ensure the bounds fit the container on load, especially for mobile
+  map.fitBounds(indiaBounds);
 
   // Completely free and verified Esri Light Gray basemap (No API key required, no watermarks)
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
