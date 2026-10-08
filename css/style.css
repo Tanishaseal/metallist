@@ -393,6 +393,7 @@ button {
 }
 
 .site-header.scrolled .mobile-toggle span,
+.site-header.header-light .mobile-toggle span,
 .site-header.drawer-open .mobile-toggle span {
   background-color: var(--color-text-main);
 }
