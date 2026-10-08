@@ -1398,22 +1398,7 @@ button {
   to { width: 100%; }
 }
 
-/* Override */
-
-.brand-logo {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  justify-content: center;
-  text-decoration: none;
-  gap: 2px;
-}
-
-.brand-logo img {
-  display: block;
-  max-height: 45px; /* ensure image doesn't blow up */
-}
+/* Removed duplicate override */
 
 /* ==========================================================================
    GLOBAL RESPONSIVE OVERRIDES
@@ -1585,14 +1570,12 @@ button {
 @keyframes smoothPageLoad {
   from {
     opacity: 0;
-    transform: translateY(10px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
 body {
-  animation: smoothPageLoad 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: smoothPageLoad 0.15s ease-out forwards;
 }
