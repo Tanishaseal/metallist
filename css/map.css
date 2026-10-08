@@ -524,9 +524,25 @@
   
   .map-sidebar-list {
     border-right: none;
-    border-bottom: 1px solid rgba(0,0,0,0.08);
+    border-bottom: 3px solid rgba(15, 23, 42, 0.1); /* Very prominent thick divider */
     padding-right: 0;
-    padding-bottom: 1rem;
+    padding-bottom: 1.5rem;
+    margin-bottom: 0.5rem;
+    position: relative;
+  }
+  
+  /* Add a stylish center accent to the divider */
+  .map-sidebar-list::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; /* Align precisely with the border */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background-color: var(--color-primary);
+    border-radius: 3px;
+    z-index: 5;
   }
 }
 
