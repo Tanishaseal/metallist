@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const member = directors.find(m => m.id === memberId) || directors[0];
 
   if (!member) {
-    container.innerHTML = '<div style="text-align: center; padding: 3rem;"><p>Profile not found.</p><a href="team.html" class="btn-primary">Return to Team</a></div>';
+    container.innerHTML = '<div style="text-align: center; padding: 3rem;"><p>Profile not found.</p><a href="/team" class="btn-primary">Return to Team</a></div>';
     return;
   }
 
