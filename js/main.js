@@ -37,10 +37,10 @@ function initHeader() {
     if (Math.abs(currentScrollY - lastScrollY) > delta) {
       if (currentScrollY > lastScrollY && currentScrollY > 100 && !isDrawerOpen) {
         // Scrolling down
-        header.style.transform = 'translateY(-100%)';
+        header.classList.add('header-hidden');
       } else {
         // Scrolling up (or drawer is open)
-        header.style.transform = 'translateY(0)';
+        header.classList.remove('header-hidden');
       }
       lastScrollY = currentScrollY;
     }
