@@ -1384,7 +1384,8 @@ button {
 .brand-logo {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  text-align: center;
   justify-content: center;
   text-decoration: none;
   gap: 2px;
