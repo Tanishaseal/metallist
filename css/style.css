@@ -1520,10 +1520,15 @@ button {
   .brand-logo {
     padding: 10px 15px !important;
   }
-  .brand-logo img {
+  .site-header .brand-logo img {
     height: 38px !important;
     min-height: 38px !important;
     max-height: 38px !important;
+  }
+  .site-footer .brand-logo img {
+    height: 60px !important;
+    min-height: 60px !important;
+    max-height: 60px !important;
   }
   .brand-logo-text {
     font-size: 0.65rem !important;
@@ -1542,4 +1547,12 @@ button {
   [style*="padding: 0 4rem;"] {
     padding: 0 1.5rem !important;
   }
+}
+
+/* Make footer logo significantly larger on desktop */
+.site-footer .brand-logo img {
+  height: 90px !important;
+  min-height: 90px !important;
+  max-height: 90px !important;
+  transition: all var(--transition-medium);
 }
