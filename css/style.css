@@ -153,11 +153,15 @@ button {
 }
 
 .site-header.scrolled,
-.site-header.header-light,
-.site-header.drawer-open {
+.site-header.header-light {
   background: #ffffff;
   border-bottom: 1px solid #E2E8F0;
   box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+}
+
+.site-header.drawer-open {
+  background: #0F172A !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
 }
 
 .header-inner {
@@ -205,16 +209,14 @@ button {
   display: block;
 }
 
-/* Scrolled, light header, or open drawer */
+/* Scrolled, light header */
 .site-header.scrolled .brand-logo .logo-dark,
-.site-header.header-light .brand-logo .logo-dark,
-.site-header.drawer-open .brand-logo .logo-dark {
+.site-header.header-light .brand-logo .logo-dark {
   display: block;
 }
 
 .site-header.scrolled .brand-logo .logo-light,
-.site-header.header-light .brand-logo .logo-light,
-.site-header.drawer-open .brand-logo .logo-light {
+.site-header.header-light .brand-logo .logo-light {
   display: none;
 }
 
@@ -237,8 +239,7 @@ button {
 }
 
 .site-header.scrolled .brand-fallback-text,
-.site-header.header-light .brand-fallback-text,
-.site-header.drawer-open .brand-fallback-text {
+.site-header.header-light .brand-fallback-text {
   color: var(--color-text-main);
 }
 
@@ -394,8 +395,7 @@ button {
 }
 
 .site-header.scrolled .mobile-toggle span,
-.site-header.header-light .mobile-toggle span,
-.site-header.drawer-open .mobile-toggle span {
+.site-header.header-light .mobile-toggle span {
   background-color: var(--color-text-main);
 }
 
