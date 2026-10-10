@@ -185,7 +185,7 @@ function initProjectMap() {
     // Set background to a pleasant yellow for the details card as requested
     detailsPanel.style.backgroundColor = '#FEF08A';
     detailsPanel.style.overflowY = 'auto';
-    detailsPanel.style.padding = '1.5rem';
+    detailsPanel.style.padding = '3.5rem 1.5rem 1.5rem 1.5rem';
     detailsPanel.style.display = 'flex';
     detailsPanel.style.position = 'relative';
     detailsPanel.style.flexDirection = 'column';
