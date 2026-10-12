@@ -304,17 +304,35 @@
    RIGHT SIDE: DYNAMIC PROJECT DETAILS PANEL (smsconsulting style)
    ========================================================================== */
 .map-details-card {
-  background: #F59E0B; /* Orange background */
-  border: 1px solid var(--color-border);
+  background: #FEF08A;
+  border: 1px solid #E2E8F0;
   border-radius: var(--radius-lg);
-  padding: 2.25rem;
+  padding: 1.5rem;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-md);
   position: relative;
-  overflow: hidden;
-  min-height: 640px;
+  overflow-y: auto;
+  min-height: 560px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.map-details-card::-webkit-scrollbar {
+  width: 6px;
+}
+
+.map-details-card::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.04);
+  border-radius: 9999px;
+}
+
+.map-details-card::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 9999px;
+}
+
+.map-details-card::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.32);
 }
 
 .map-details-card::before {
@@ -492,60 +510,14 @@
    ========================================================================== */
 .map-layout-grid-3col {
   display: grid;
-  grid-template-columns: 220px 1fr 340px;
+  grid-template-columns: 240px 1fr 350px;
   gap: 1.5rem;
   align-items: stretch;
   height: 75vh;
-  min-height: 560px;
-  max-height: 800px;
+  min-height: 580px;
+  max-height: 820px;
   width: 100%;
   max-width: 100%;
-}
-
-@media (max-width: 1024px) {
-  .map-layout-grid-3col {
-    grid-template-columns: 1fr;
-    grid-template-rows: 250px 400px auto;
-    height: auto;
-    max-height: none;
-    gap: 2rem;
-  }
-  
-  .map-details-card {
-    min-height: auto;
-    padding: 2rem 1.5rem;
-    height: auto;
-  }
-  
-  .map-card-wrapper {
-    min-height: auto;
-    height: 100%;
-  }
-  
-  .map-sidebar-list {
-    border-right: none;
-    border-bottom: 3px solid rgba(15, 23, 42, 0.1); /* Very prominent thick divider */
-    padding-right: 0;
-    padding-bottom: 1.5rem;
-    margin-bottom: 0.5rem;
-    margin-left: 2.5rem;
-    margin-right: 2.5rem;
-    position: relative;
-  }
-  
-  /* Add a stylish center accent to the divider */
-  .map-sidebar-list::after {
-    content: '';
-    position: absolute;
-    bottom: -3px; /* Align precisely with the border */
-    left: 50%;
-    transform: translateX(-50%);
-    width: 80px;
-    height: 3px;
-    background-color: var(--color-primary);
-    border-radius: 3px;
-    z-index: 5;
-  }
 }
 
 /* Left Sidebar List */
@@ -553,10 +525,88 @@
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  padding-right: 1rem;
-  border-right: 1px solid rgba(0,0,0,0.08);
+  padding-right: 0.75rem;
+  border-right: 1px solid rgba(0, 0, 0, 0.08);
   height: 100%;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.map-sidebar-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.map-sidebar-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.map-sidebar-list::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.14);
+  border-radius: 9999px;
+}
+
+.map-sidebar-list::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+@media (max-width: 1024px) {
+  .map-layout-grid-3col {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    max-height: none;
+    gap: 1.5rem;
+  }
+  
+  .map-sidebar-list {
+    border-right: none;
+    border-bottom: 2px solid rgba(15, 23, 42, 0.1);
+    height: 260px;
+    max-height: 260px;
+    padding-right: 0.5rem;
+    padding-bottom: 1rem;
+    margin: 0 0 0.5rem 0;
+    position: relative;
+    width: 100%;
+  }
+  
+  .map-sidebar-list::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 2px;
+    background-color: var(--color-primary);
+    border-radius: 2px;
+    z-index: 5;
+  }
+
+  .map-card-wrapper {
+    min-height: 380px;
+    height: 380px;
+    width: 100%;
+  }
+
+  .map-details-card {
+    min-height: 280px;
+    max-height: 520px;
+    padding: 1.5rem 1.25rem;
+    height: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .map-sidebar-list {
+    height: 230px;
+    max-height: 230px;
+  }
+
+  .map-card-wrapper {
+    min-height: 320px;
+    height: 320px;
+  }
 }
 
 .map-location-item {

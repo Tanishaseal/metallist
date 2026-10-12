@@ -86,6 +86,32 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  let savedScrollY = 0;
+
+  function lockBodyScroll() {
+    savedScrollY = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+    document.documentElement.classList.add('modal-locked');
+    document.body.classList.add('modal-locked');
+    document.body.style.position = 'fixed';
+    document.body.style.top = `-${savedScrollY}px`;
+    document.body.style.left = '0';
+    document.body.style.right = '0';
+    document.body.style.width = '100%';
+    document.body.style.overflow = 'hidden';
+  }
+
+  function unlockBodyScroll() {
+    document.documentElement.classList.remove('modal-locked');
+    document.body.classList.remove('modal-locked');
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.left = '';
+    document.body.style.right = '';
+    document.body.style.width = '';
+    document.body.style.overflow = '';
+    window.scrollTo(0, savedScrollY);
+  }
+
   function openModal(director) {
     const cv = extendedCVs[director.id];
     
@@ -117,21 +143,36 @@ document.addEventListener('DOMContentLoaded', () => {
         <h4>Professional Background</h4>
         <p>${backgroundHTML}</p>
       </div>
-
     `;
 
+    const modalBox = document.getElementById('teamModal');
+    if (modalBox) modalBox.scrollTop = 0;
+
     modalOverlay.classList.add('active');
-    document.body.style.overflow = 'hidden'; // Prevent background scrolling
+    lockBodyScroll();
   }
 
   function closeModal() {
     modalOverlay.classList.remove('active');
-    document.body.style.overflow = '';
+    unlockBodyScroll();
   }
 
   modalClose.addEventListener('click', closeModal);
   modalOverlay.addEventListener('click', (e) => {
     if (e.target === modalOverlay) closeModal();
+  });
+  
+  // Prevent touch propagation from overlay backdrop to background page
+  modalOverlay.addEventListener('touchmove', (e) => {
+    if (e.target === modalOverlay) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
+      closeModal();
+    }
   });
 
   // Render on load

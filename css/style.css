@@ -62,6 +62,45 @@
   padding: 0;
 }
 
+/* Fast tap response on mobile - eliminates 300ms delay */
+html, body, a, button, input, select, textarea, .nav-link, .mobile-nav-link, .lp-card, .team-card-item, .map-location-item, .map-client-item, .map-filter-btn {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ==========================================================================
+   GLOBAL SLEEK SCROLLBAR STYLES
+   Ensures consistent, modern, non-breaking scrollbars across all devices & browsers
+   ========================================================================== */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.04);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+  border: 1.5px solid transparent;
+  background-clip: padding-box;
+  transition: background-color 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+  background-clip: padding-box;
+}
+
+/* Firefox scrollbar support */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #CBD5E1 rgba(15, 23, 42, 0.04);
+}
+
 html {
   scroll-behavior: smooth;
   font-size: 16px;
@@ -198,8 +237,15 @@ button {
   align-items: center;
   text-align: center;
   gap: 0.2rem;
-  z-index: 1010;
   text-decoration: none;
+}
+
+.site-header .brand-logo {
+  z-index: 1010;
+}
+
+.site-footer .brand-logo {
+  z-index: 1;
 }
 
 .brand-logo img {
@@ -349,11 +395,11 @@ button {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background-color: #E52E2D; font-weight: 800; font-size: 1.1rem;
+  background-color: #E52E2D;
   color: #FFFFFF;
   padding: 0.65rem 1.4rem;
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: 0.95rem;
+  font-weight: 700;
   letter-spacing: 0.02em;
   border-radius: var(--radius-sm);
   transition: all var(--transition-fast);
@@ -382,9 +428,10 @@ button {
 }
 
 .btn-outline:hover {
-  border-color: #E52E2D; font-weight: 800; font-size: 1.1rem;
-  color: #E52E2D; font-weight: 800; font-size: 1.1rem;
+  border-color: #E52E2D;
+  color: #E52E2D;
   background-color: rgba(229, 46, 45, 0.05);
+  transform: translateY(-2px);
 }
 
 /* Mobile Menu Toggle */
@@ -447,7 +494,7 @@ button {
   transform: translateX(100%);
   opacity: 1;
   pointer-events: none;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
   z-index: 999;
   overflow-y: auto;
 }
@@ -850,20 +897,22 @@ button {
 
 .metric-val {
   font-family: var(--font-heading);
-  font-size: clamp(1.1rem, 1.6vw, 1.6rem);
+  font-size: clamp(1.15rem, 1.8vw, 1.7rem);
   font-weight: 800;
-  line-height: 1;
+  line-height: 1.1;
   color: var(--color-text-main);
-  margin-bottom: 0.5rem;
-  white-space: nowrap;
+  margin-bottom: 0.35rem;
+  white-space: normal;
+  word-break: break-word;
 }
 
 .metric-label {
-  font-size: 1rem;
-  font-weight: 800;
+  font-size: 0.95rem;
+  font-weight: 700;
   color: #E52E2D;
   margin-bottom: 0.25rem;
-  white-space: nowrap;
+  white-space: normal;
+  word-break: break-word;
 }
 
 .metric-sub {
@@ -1283,7 +1332,7 @@ button {
 .lp-next { right: -8px; }
 .lp-carousel {
   display: flex;
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   width: 100%;
 }
 .lp-card {
@@ -1567,28 +1616,16 @@ button {
   transition: all var(--transition-medium);
 }
 
-
 /* ==========================================================================
-   SMOOTH PAGE LOAD TRANSITIONS
+   SMOOTH PAGE LOAD & RESPONSIVE TWEAKS
    ========================================================================== */
-@keyframes smoothPageLoad {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
 body {
-  animation: smoothPageLoad 0.15s ease-out forwards;
+  opacity: 1;
 }
 
- @ m e d i a   ( m a x - w i d t h :   7 6 8 p x )   { 
-     . f o u n d e r - s p e a k - c a r d   { 
-         p a d d i n g :   1 . 5 r e m   ! i m p o r t a n t ; 
-         g a p :   1 . 5 r e m   ! i m p o r t a n t ; 
-     } 
- } 
-  
- 
+@media (max-width: 768px) {
+  .founder-speak-card {
+    padding: 1.5rem !important;
+    gap: 1.5rem !important;
+  }
+}

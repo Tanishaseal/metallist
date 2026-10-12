@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileNav();
   initHeroNewsTicker();
   initZoomDetector();
+  initFastNavigation();
 });
 
 /**
@@ -58,14 +59,19 @@ function initMobileNav() {
   const drawer = document.querySelector('.mobile-drawer');
   if (!toggleBtn || !drawer) return;
 
+  const closeDrawer = () => {
+    const header = document.querySelector('.site-header');
+    drawer.classList.remove('open');
+    toggleBtn.classList.remove('is-active');
+    if (header) header.classList.remove('drawer-open');
+    document.body.style.overflow = '';
+  };
+
   toggleBtn.addEventListener('click', () => {
     const isOpen = drawer.classList.contains('open');
     const header = document.querySelector('.site-header');
     if (isOpen) {
-      drawer.classList.remove('open');
-      toggleBtn.classList.remove('is-active');
-      if (header) header.classList.remove('drawer-open');
-      document.body.style.overflow = '';
+      closeDrawer();
     } else {
       drawer.classList.add('open');
       toggleBtn.classList.add('is-active');
@@ -76,13 +82,14 @@ function initMobileNav() {
 
   // Close when clicking links
   drawer.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      const header = document.querySelector('.site-header');
-      drawer.classList.remove('open');
-      toggleBtn.classList.remove('is-active');
-      if (header) header.classList.remove('drawer-open');
-      document.body.style.overflow = '';
-    });
+    link.addEventListener('click', closeDrawer);
+  });
+
+  // Close when pressing Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer.classList.contains('open')) {
+      closeDrawer();
+    }
   });
 }
 
@@ -276,3 +283,33 @@ function initZoomDetector() {
   setTimeout(checkZoom, 600);
 }
 
+/**
+ * Instant Link Prefetching & Snappy Navigation
+ * Cuts down perceived page load time to near zero by prefetching on hover / touchstart
+ */
+function initFastNavigation() {
+  const prefetched = new Set();
+
+  function prefetch(url) {
+    if (!url || prefetched.has(url) || url.startsWith('#') || url.startsWith('mailto:') || url.startsWith('tel:')) return;
+    try {
+      const parsed = new URL(url, window.location.href);
+      if (parsed.origin !== window.location.origin) return;
+      prefetched.add(url);
+      const link = document.createElement('link');
+      link.rel = 'prefetch';
+      link.href = url;
+      document.head.appendChild(link);
+    } catch (e) {}
+  }
+
+  const handlePointer = (e) => {
+    const a = e.target.closest('a');
+    if (a && a.href) {
+      prefetch(a.href);
+    }
+  };
+
+  document.addEventListener('mouseover', handlePointer, { passive: true });
+  document.addEventListener('touchstart', handlePointer, { passive: true });
+}

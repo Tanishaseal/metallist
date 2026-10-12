@@ -70,7 +70,7 @@ function initProjectMap() {
           const y = mapSection.getBoundingClientRect().top + window.scrollY - 84;
           window.scrollTo({ top: y, behavior: 'smooth' });
         }
-      }, 400);
+      }, 80);
     }
   }
   const projectMarkers = {};
@@ -182,46 +182,53 @@ function initProjectMap() {
       projsToShow = statesGroup[activeState];
     }
     
-    // Set background to a pleasant yellow for the details card as requested
+    // Set background to pleasant yellow for the details card
     detailsPanel.style.backgroundColor = '#FEF08A';
     detailsPanel.style.overflowY = 'auto';
-    detailsPanel.style.padding = '3.5rem 1.5rem 1.5rem 1.5rem';
     detailsPanel.style.display = 'flex';
     detailsPanel.style.position = 'relative';
     detailsPanel.style.flexDirection = 'column';
-    detailsPanel.style.justifyContent = 'center';
 
+    // Sticky Live Project Legend that stays pinned at the top-right without covering text
     const legendHTML = `
-      <div style="position: absolute; top: 1rem; right: 1rem; display: flex; align-items: center; justify-content: center; gap: 0.4rem; font-size: 0.8rem; font-weight: 700; color: #374151; background: rgba(255,255,255,0.7); padding: 0.3rem 0.75rem; border-radius: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); z-index: 10;">
+      <div style="position: sticky; top: -0.5rem; align-self: flex-end; display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; font-weight: 700; color: #1f2937; background: rgba(255,255,255,0.9); backdrop-filter: blur(4px); padding: 0.35rem 0.85rem; border-radius: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); z-index: 10; margin-bottom: 0.75rem; border: 1px solid rgba(0,0,0,0.08);">
         <div style="width: 10px; height: 10px; background-color: #10B981; border-radius: 50%; border: 1.5px solid #FFF; box-shadow: 0 0 0 1.5px rgba(16, 185, 129, 0.4);"></div>
         <span>Live Project</span>
       </div>
     `;
 
     if (projsToShow.length === 0) {
+      detailsPanel.style.justifyContent = 'center';
+      detailsPanel.style.padding = '2rem 1.5rem';
       detailsPanel.innerHTML = legendHTML + `
-        <div style="height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; color: #4b5563; font-size: 1.1rem; padding: 2rem; flex-direction: column;">
+        <div style="height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; color: #4b5563; font-size: 1.05rem; padding: 1.5rem; flex-direction: column;">
           <h3 style="font-size: 1.4rem; font-weight: 800; color: #000; margin-bottom: 1rem; font-family: var(--font-heading);">Explore Our Projects</h3>
-          <p>Tap on a particular project or location from the map or sidebar to check the details.</p>
+          <p>Select any project or location from the map or sidebar to inspect its engineering scope and status.</p>
         </div>
       `;
       return;
     }
 
+    // Use flex-start so content starts at top and scrollbar NEVER clips top content
+    detailsPanel.style.justifyContent = 'flex-start';
+    detailsPanel.style.padding = '1.25rem 1.25rem';
+    detailsPanel.scrollTop = 0;
+
     let html = '';
     
-    projsToShow.forEach(proj => {
+    projsToShow.forEach((proj, index) => {
       const liveBadge = proj.isLive 
-        ? `<div style="display: inline-flex; align-items: center; background-color: #D1FAE5; color: #10B981; padding: 6px 16px; border-radius: 24px; font-size: 1rem; font-weight: 800; margin-bottom: 1rem;"><div class="pulsing-live-dot" style="width: 10px; height: 10px; background-color: #10B981; border-radius: 50%; margin-right: 8px;"></div>LIVE</div>` 
+        ? `<div style="display: inline-flex; align-items: center; background-color: #D1FAE5; color: #10B981; padding: 5px 14px; border-radius: 24px; font-size: 0.9rem; font-weight: 800; margin-bottom: 0.75rem;"><div class="pulsing-live-dot" style="width: 9px; height: 9px; background-color: #10B981; border-radius: 50%; margin-right: 8px;"></div>LIVE</div>` 
         : '';
         
+      const isLast = index === projsToShow.length - 1;
       html += `
-        <div class="project-details-content" style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(0,0,0,0.1);">
-          <h3 class="detail-project-title" style="font-size: 1.4rem; font-weight: 800; color: #000; margin-bottom: 0.5rem; font-family: var(--font-heading);">${proj.client}</h3>
+        <div class="project-details-content" style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; margin-bottom: ${isLast ? '0.5rem' : '1.75rem'}; padding-bottom: ${isLast ? '0.5rem' : '1.25rem'}; ${isLast ? '' : 'border-bottom: 1px solid rgba(0,0,0,0.1);'}">
+          <h3 class="detail-project-title" style="font-size: 1.35rem; font-weight: 800; color: #000; margin-bottom: 0.4rem; font-family: var(--font-heading);">${proj.client}</h3>
           ${liveBadge}
-          <div style="font-size: 0.95rem; color: #374151; line-height: 1.6;">
-            <strong style="display: block; margin-bottom: 0.5rem;">Project Description:</strong>
-            <div>${proj.description}</div>
+          <div style="font-size: 0.92rem; color: #374151; line-height: 1.6; max-width: 100%;">
+            <strong style="display: block; margin-bottom: 0.4rem; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: #111827;">Project Scope & Description:</strong>
+            <div style="text-align: left; padding-left: 0.5rem;">${proj.description}</div>
           </div>
         </div>
       `;
@@ -242,9 +249,8 @@ function initProjectMap() {
     
     if (projsToShow.length === 1) {
       const p = projsToShow[0];
-      map.flyTo([p.lat, p.lng], 9, { duration: 1.2 });
+      map.flyTo([p.lat, p.lng], 9, { duration: 0.45 });
     } else {
-      // Create bounds from all points in the state
       const lats = projsToShow.map(p => p.lat);
       const lngs = projsToShow.map(p => p.lng);
       
@@ -254,9 +260,9 @@ function initProjectMap() {
       );
       
       if (bounds.getNorthEast().equals(bounds.getSouthWest())) {
-        map.flyTo([projsToShow[0].lat, projsToShow[0].lng], 9, { duration: 1.2 });
+        map.flyTo([projsToShow[0].lat, projsToShow[0].lng], 9, { duration: 0.45 });
       } else {
-        map.flyToBounds(bounds, { padding: [50, 50], duration: 1.2, maxZoom: 9 });
+        map.flyToBounds(bounds, { padding: [40, 40], duration: 0.5, maxZoom: 9 });
       }
     }
   }
@@ -268,14 +274,29 @@ function initProjectMap() {
     renderList();
     renderDetails();
     updateMapBounds();
+
+    // Scroll active item smoothly into view within the sidebar
+    setTimeout(() => {
+      const activeEl = locationsList.querySelector('.map-client-item.active, .map-state-header.active');
+      if (activeEl) {
+        activeEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    }, 40);
+
+    // On mobile devices, smoothly align details panel into view when clicked
+    if (window.innerWidth <= 1024 && (projectId || state)) {
+      setTimeout(() => {
+        detailsPanel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }, 120);
+    }
   }
 
   // Initial render
   renderList();
   renderDetails();
   
-  // Give leaflet time to render its container properly before flying to bounds
+  // Give leaflet minimal time to initialize before flying to bounds
   setTimeout(() => {
     updateMapBounds();
-  }, 300);
+  }, 60);
 }

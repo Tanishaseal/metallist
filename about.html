@@ -2,34 +2,48 @@
 <html lang="en">
 
 <head>
-
   <!-- Environment Config -->
   <script src="js/env-config.js"></script>
   <script>
     (function() {
       const checkAndRedirect = (isActive) => {
         if (isActive === false && !window.location.pathname.includes('under-construction')) {
-          window.location.replace('/under-construction.html');
+          window.location.replace('under-construction.html');
         }
       };
 
-      // Try fetching from Vercel API first
-      fetch('/api/config')
-        .then(res => res.json())
-        .then(data => {
-          checkAndRedirect(data.IS_WEBSITE_ACTIVE);
-        })
-        .catch(err => {
-          // Local fallback
-          if (window.ENV_CONFIG) {
-            checkAndRedirect(window.ENV_CONFIG.IS_WEBSITE_ACTIVE);
-          }
-        });
-        
-      // Also check local config immediately to avoid flash of content locally
+      // Check local config immediately to avoid flash of content
       if (window.ENV_CONFIG && window.ENV_CONFIG.IS_WEBSITE_ACTIVE === false) {
          checkAndRedirect(false);
+         return;
       }
+
+      // If running locally, avoid network fetch to prevent 404 console errors and latency
+      const isLocal = window.location.protocol === 'file:' || 
+                      window.location.hostname === 'localhost' || 
+                      window.location.hostname === '127.0.0.1' ||
+                      window.location.hostname === '::1' ||
+                      window.location.hostname === '[::1]' ||
+                      window.location.port !== '';
+      if (isLocal) return;
+
+      // On Vercel, fetch with a fast abort timeout
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 1200);
+
+        fetch('/api/config', { signal: controller.signal })
+          .then(res => res.json())
+          .then(data => {
+            clearTimeout(timeoutId);
+            checkAndRedirect(data.IS_WEBSITE_ACTIVE);
+          })
+          .catch(err => {
+            if (window.ENV_CONFIG) {
+              checkAndRedirect(window.ENV_CONFIG.IS_WEBSITE_ACTIVE);
+            }
+          });
+      } catch (e) {}
     })();
   </script>
 
@@ -49,7 +63,7 @@
   <!-- ================= SITE HEADER ================= -->
   <header class="site-header header-light" id="siteHeader">
     <div class="container header-inner">
-      <a href="/" class="brand-logo" aria-label="Metalist Home" style="margin-top: 10px;">
+      <a href="index.html" class="brand-logo" aria-label="Metalist Home" style="margin-top: 10px;">
         <img src="assets/img/logo_dark.png" alt="Metalist Consultants" class="logo-dark">
         <img src="assets/img/logo_white.png" alt="Metalist Consultants" class="logo-light">
         <div class="brand-logo-text">Metalist Consultants Private Limited</div>
@@ -57,13 +71,13 @@
 
       <!-- Desktop Navigation -->
       <nav class="main-nav" aria-label="Main Navigation">
-        <a href="/" class="nav-link">Home</a>
-        <a href="/about" class="nav-link active">About Us</a>
-        <a href="/projects" class="nav-link">Projects</a>
-        <a href="/team" class="nav-link">Our Team</a>
-        <a href="/services" class="nav-link">Our Services</a>
-        <a href="/contact" class="nav-link">Contact Us</a>
-        <a href="/faq" class="nav-link">FAQ</a>
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link active">About Us</a>
+        <a href="projects.html" class="nav-link">Projects</a>
+        <a href="team.html" class="nav-link">Our Team</a>
+        <a href="services.html" class="nav-link">Our Services</a>
+        <a href="contact.html" class="nav-link">Contact Us</a>
+        <a href="faq.html" class="nav-link">FAQ</a>
       </nav>
 
       <div class="header-actions">
@@ -75,13 +89,13 @@
 
     <!-- Mobile Drawer -->
     <div class="mobile-drawer" id="mobileDrawer">
-      <a href="/" class="mobile-nav-link">1. Home</a>
-      <a href="/about" class="mobile-nav-link active">2. About Us</a>
-      <a href="/projects" class="mobile-nav-link">3. Projects & Map</a>
-      <a href="/team" class="mobile-nav-link">4. Our Team</a>
-      <a href="/services" class="mobile-nav-link">5. Our Services</a>
-      <a href="/contact" class="mobile-nav-link">6. Contact Us</a>
-      <a href="/faq" class="mobile-nav-link">7. FAQ</a>
+      <a href="index.html" class="mobile-nav-link">1. Home</a>
+      <a href="about.html" class="mobile-nav-link active">2. About Us</a>
+      <a href="projects.html" class="mobile-nav-link">3. Projects & Map</a>
+      <a href="team.html" class="mobile-nav-link">4. Our Team</a>
+      <a href="services.html" class="mobile-nav-link">5. Our Services</a>
+      <a href="contact.html" class="mobile-nav-link">6. Contact Us</a>
+      <a href="faq.html" class="mobile-nav-link">7. FAQ</a>
       <div style="margin-top: 1.5rem;">
       </div>
     </div>
@@ -219,7 +233,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
-          <a href="/" class="brand-logo" style="margin-bottom: 0; margin: 0 auto;">
+          <a href="index.html" class="brand-logo" style="margin-bottom: 0; margin: 0 auto;">
             <img src="assets/img/logo_white.png" alt="Metalist Consultants">
           </a>
           <p style="margin-top: 0; margin-bottom: 0.2rem; color: #FFFFFF;">Metalist Consultants Private Limited</p>
@@ -230,13 +244,13 @@
         <div>
           <h4 class="footer-heading">Quick Links</h4>
           <ul class="footer-links">
-            <li><a href="/">Home</a></li>
-            <li><a href="/about">About Us</a></li>
-            <li><a href="/projects">Projects</a></li>
-            <li><a href="/team">Our Team</a></li>
-            <li><a href="/services">Our Services</a></li>
-            <li><a href="/contact">Contact Us</a></li>
-            <li><a href="/faq">FAQ</a></li>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="team.html">Our Team</a></li>
+            <li><a href="services.html">Our Services</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="faq.html">FAQ</a></li>
           </ul>
         </div>
         <div>
