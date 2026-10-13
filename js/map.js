@@ -189,18 +189,10 @@ function initProjectMap() {
     detailsPanel.style.position = 'relative';
     detailsPanel.style.flexDirection = 'column';
 
-    // Sticky Live Project Legend that stays pinned at the top-right without covering text
-    const legendHTML = `
-      <div style="position: sticky; top: -0.5rem; align-self: flex-end; display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; font-weight: 700; color: #1f2937; background: rgba(255,255,255,0.9); backdrop-filter: blur(4px); padding: 0.35rem 0.85rem; border-radius: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); z-index: 10; margin-bottom: 0.75rem; border: 1px solid rgba(0,0,0,0.08);">
-        <div style="width: 10px; height: 10px; background-color: #10B981; border-radius: 50%; border: 1.5px solid #FFF; box-shadow: 0 0 0 1.5px rgba(16, 185, 129, 0.4);"></div>
-        <span>Live Project</span>
-      </div>
-    `;
-
     if (projsToShow.length === 0) {
       detailsPanel.style.justifyContent = 'center';
       detailsPanel.style.padding = '2rem 1.5rem';
-      detailsPanel.innerHTML = legendHTML + `
+      detailsPanel.innerHTML = `
         <div style="height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; color: #4b5563; font-size: 1.05rem; padding: 1.5rem; flex-direction: column;">
           <h3 style="font-size: 1.4rem; font-weight: 800; color: #000; margin-bottom: 1rem; font-family: var(--font-heading);">Explore Our Projects</h3>
           <p>Select any project or location from the map or sidebar to inspect its engineering scope and status.</p>
@@ -234,7 +226,7 @@ function initProjectMap() {
       `;
     });
     
-    detailsPanel.innerHTML = legendHTML + html;
+    detailsPanel.innerHTML = html;
   }
 
   function updateMapBounds() {
