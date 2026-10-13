@@ -38,7 +38,7 @@ extendedCVs = """
         <li>Vice President, Bihar Alloys / UMI Special Steel Ltd (1993 – 1997).</li>
         <li>Over 12 years of experience teaching Material Science at top academic institutions.</li>
       </ul>`,
-      background: "Principal Investigator for the prestigious collaborative project with IIT Kharagpur on special grade wire rods for RINL Vizag.<br><br>Successfully developed specialized steels for Japanese & Korean automotive majors.<br><br>Developed proprietary continuous casting and clean steel practices for high-tensile automotive steels.<br><br>Authored numerous technical papers in international metallurgical journals and holds patents in slag conditioning."
+      background: "Principal Investigator for the prestigious collaborative project with IIT Kharagpur on special grade wire rods for RINL Vizag and SAIL (IISCO) ISP.<br><br>Successfully developed specialized steels for Japanese & Korean automotive majors.<br><br>Developed proprietary continuous casting and clean steel practices for high-tensile automotive steels.<br><br>Had special training in OVAKO/ DAIDA STEEL.<br><br>Authored numerous technical papers in international metallurgical journals."
     },
     "bhola-nath-sen": {
       education: "Metallurgical Engg Graduate From B E College (Topped the list)",

@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
     "dr-sudhansu-chakravorty": {
       education: `<ul><li>Ph.D. in Metallurgical Engineering, University of Illinois, Urbana-Champaign (USA).</li><li>M.S. in Metallurgy, University of Illinois, Urbana-Champaign (USA).</li><li>B.E. in Metallurgy, Regional Engineering College (now NIT), Durgapur.</li><li>Fellow of the Indian Institute of Metals (IIM).</li></ul>`,
       experience: `<ul><li>Over 50 years of rich experience in Planning, Project Coordination, Product Development, Quality Assurance, CRM, and Team Management.</li><li>Director, Metalist Consultants Pvt. Ltd. (June 2012 – Present).</li><li>Retainer (VP), Sunflag Iron & Steel Co. (2009 – 2012).</li><li>Sr. Vice President (Technical), Usha Martin Limited Jamshedpur (2001 – 2009).</li><li>Vice President (Process & Quality Assurance), Vardhman Special Steels (1997 – 2001).</li><li>Vice President, Bihar Alloys / UMI Special Steel Ltd (1993 – 1997).</li><li>Over 12 years of experience teaching Material Science at top academic institutions.</li></ul>`,
-      background: `<ul><li>Principal Investigator for the prestigious collaborative project with IIT Kharagpur on special grade wire rods for RINL Vizag.</li><li>Successfully developed specialized steels for Japanese & Korean automotive majors.</li><li>Developed proprietary continuous casting and clean steel practices for high-tensile automotive steels.</li><li>Authored numerous technical papers in international metallurgical journals and holds patents in slag conditioning.</li></ul>`
+      background: `<ul><li>Principal Investigator for the prestigious collaborative project with IIT Kharagpur on special grade wire rods for RINL Vizag and SAIL (IISCO) ISP.</li><li>Successfully developed specialized steels for Japanese & Korean automotive majors.</li><li>Developed proprietary continuous casting and clean steel practices for high-tensile automotive steels.</li><li>Had special training in OVAKO/ DAIDA STEEL.</li><li>Authored numerous technical papers in international metallurgical journals.</li></ul>`
     },
     "kushal-saha": {
       education: `<ul><li>Post Graduate Diploma in Business Management (PGDBM, 1989) – Xavier Labour Relations Institute (XLRI), Jamshedpur.</li><li>B.Tech in Metallurgical Engineering – Indian Institute of Technology (IIT), Kharagpur.</li><li>Specialist in Heavy Machinery Dynamics & Finite Element Analysis.</li></ul>`,
@@ -130,9 +130,9 @@ document.addEventListener('DOMContentLoaded', () => {
         <div style="color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.6;">${experienceHTML}</div>
       </div>
 
-      <!-- Achievements / Background Section -->
+      <!-- Professional Background Section -->
       <div style="margin-bottom: 1rem;">
-        <h3 style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; color: var(--color-primary); margin-bottom: 0.75rem; border-bottom: 1px solid rgba(229, 46, 45, 0.2); padding-bottom: 0.4rem;">Background & Achievements</h3>
+        <h3 style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; color: var(--color-primary); margin-bottom: 0.75rem; border-bottom: 1px solid rgba(229, 46, 45, 0.2); padding-bottom: 0.4rem;">Professional Background</h3>
         <div style="color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.6;">${backgroundHTML}</div>
       </div>
 

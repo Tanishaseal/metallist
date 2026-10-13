@@ -189,11 +189,13 @@ const METALLIST_DATA = {
       academics: "Ph.D. in Metallurgical Engineering, M.Tech, B.E. (Metallurgy), Fellow of the Indian Institute of Metals (IIM).",
       experience: "Over 35 years in technical leadership, steelmaking R&D, and plant process optimization. Former head of research and quality at premier steel manufacturers.",
       achievements: [
-        "Principal investigator for the prestigious collaborative project with IIT Kharagpur on special grade wire rods for RINL Vizag.",
+        "Principal Investigator for the prestigious collaborative project with IIT Kharagpur on special grade wire rods for RINL Vizag and SAIL (IISCO) ISP.",
+        "Successfully developed specialized steels for Japanese & Korean automotive majors.",
         "Developed proprietary continuous casting and clean steel practices for high-tensile automotive steels.",
-        "Authored numerous technical papers in international metallurgical journals and holds patents in slag conditioning."
+        "Had special training in OVAKO/ DAIDA STEEL.",
+        "Authored numerous technical papers in international metallurgical journals."
       ],
-      conglomerates: ["SAIL RDCIS", "Tata Steel", "IIT Kharagpur"]
+      conglomerates: []
     },
     {
       id: "kushal-saha",

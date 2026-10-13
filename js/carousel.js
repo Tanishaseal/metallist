@@ -41,12 +41,16 @@ function initTeamCarousel() {
           <div class="popup-name">${member.name}</div>
           <div class="popup-role">${member.role}</div>
         </div>
+        ${member.academics ? `
         <div class="popup-section-title">Academics & Credentials</div>
         <div class="popup-text">${member.academics}</div>
+        ` : ''}
+        ${member.conglomerates && member.conglomerates.length > 0 ? `
         <div class="popup-section-title">Prior Leadership</div>
         <div class="popup-conglomerates-tags">
           ${member.conglomerates.map(c => `<span class="popup-tag">${c}</span>`).join('')}
         </div>
+        ` : ''}
         <span class="popup-hint">Click card to open full profile in new tab ↗</span>
       </div>
     `;

@@ -144,7 +144,7 @@ const METALLIST_DATA = {
       email: "contact@metalist.co.in",
       location: "Kolkata, India",
       shortBio: "Over 50 years of rich experience in Planning, Project Coordination, Product Development, Quality Assurance, CRM, and Team Management. Successfully developed steels for Japanese & Korean Auto majors and holds over 12 years of experience teaching Material Science.",
-      conglomerates: ["SAIL RDCIS", "Tata Steel", "IIT Kharagpur"]
+      conglomerates: []
     },
     {
       id: "kushal-saha",
