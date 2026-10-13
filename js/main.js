@@ -7,7 +7,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initHeader();
   initMobileNav();
   initHeroNewsTicker();
-  initZoomDetector();
   initFastNavigation();
 });
 
@@ -234,62 +233,6 @@ function initHeroNewsTicker() {
   // Initial render & run
   renderSlide(0);
   startTimer();
-}
-
-/**
- * Browser Zoom Level Detection & Helper
- * Checks if browser zoom is set to < 82% or > 135% which causes miniaturized/oversized nav and cards
- */
-function initZoomDetector() {
-  if (sessionStorage.getItem('dismissedZoomNotice') === 'true') return;
-
-  function checkZoom() {
-    let zoomRatio = 1;
-    if (window.outerWidth && window.innerWidth) {
-      zoomRatio = window.outerWidth / window.innerWidth;
-    }
-
-    const existingNotice = document.getElementById('zoomNotice');
-
-    // Detect if browser zoom is significantly off 100%
-    if (zoomRatio < 0.82 || zoomRatio > 1.35) {
-      const zoomPct = Math.round(zoomRatio * 100);
-      if (!existingNotice) {
-        const banner = document.createElement('div');
-        banner.id = 'zoomNotice';
-        banner.className = 'zoom-notice-banner';
-        banner.innerHTML = `
-          <span>🔍 Browser zoom is set to <strong>${zoomPct}%</strong> (${zoomRatio < 0.85 ? 'zoomed out' : 'zoomed in'}). Press <kbd>Ctrl</kbd> + <kbd>0</kbd> to restore 100% view.</span>
-          <button class="btn-close-zoom" id="closeZoomNotice" aria-label="Dismiss">&times;</button>
-        `;
-        document.body.appendChild(banner);
-
-        const closeBtn = document.getElementById('closeZoomNotice');
-        if (closeBtn) {
-          closeBtn.addEventListener('click', () => {
-            banner.remove();
-            sessionStorage.setItem('dismissedZoomNotice', 'true');
-          });
-        }
-      } else {
-        const strong = existingNotice.querySelector('strong');
-        if (strong) strong.textContent = `${zoomPct}%`;
-      }
-    } else {
-      if (existingNotice) {
-        existingNotice.remove();
-      }
-    }
-  }
-
-  window.addEventListener('resize', checkZoom);
-  window.addEventListener('keydown', (e) => {
-    if (e.ctrlKey && (e.key === '0' || e.code === 'Digit0' || e.code === 'Numpad0')) {
-      setTimeout(checkZoom, 400);
-    }
-  });
-
-  setTimeout(checkZoom, 600);
 }
 
 /**
