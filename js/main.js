@@ -19,9 +19,10 @@ function initHeader() {
   if (!header) return;
 
   let lastScrollY = window.scrollY;
-  const delta = 5; // minimum scroll distance before triggering
+  const delta = 20; // 20px threshold avoids micro-jitter on touch screens
+  let ticking = false;
 
-  const onScroll = () => {
+  const updateHeader = () => {
     const currentScrollY = window.scrollY;
     
     // Add scrolled class for background change
@@ -34,21 +35,29 @@ function initHeader() {
     // Don't hide if drawer is open
     const isDrawerOpen = header.classList.contains('drawer-open');
 
-    // Hide header on scroll down, show on scroll up
+    // Hide header on scroll down, show on scroll up with hysteresis
     if (Math.abs(currentScrollY - lastScrollY) > delta) {
-      if (currentScrollY > lastScrollY && currentScrollY > 100 && !isDrawerOpen) {
+      if (currentScrollY > lastScrollY && currentScrollY > 120 && !isDrawerOpen) {
         // Scrolling down
         header.classList.add('header-hidden');
-      } else {
-        // Scrolling up (or drawer is open)
+      } else if (currentScrollY < lastScrollY || currentScrollY <= 40 || isDrawerOpen) {
+        // Scrolling up (or drawer is open, or near top)
         header.classList.remove('header-hidden');
       }
       lastScrollY = currentScrollY;
     }
+    ticking = false;
+  };
+
+  const onScroll = () => {
+    if (!ticking) {
+      window.requestAnimationFrame(updateHeader);
+      ticking = true;
+    }
   };
 
   window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  updateHeader();
 }
 
 /**

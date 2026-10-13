@@ -63,7 +63,7 @@
 }
 
 /* Fast tap response on mobile - eliminates 300ms delay */
-html, body, a, button, input, select, textarea, .nav-link, .mobile-nav-link, .lp-card, .team-card-item, .map-location-item, .map-client-item, .map-filter-btn {
+a, button, input, select, textarea, .nav-link, .mobile-nav-link, .lp-card, .team-card-item, .map-location-item, .map-client-item, .map-filter-btn {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
@@ -102,11 +102,17 @@ html, body, a, button, input, select, textarea, .nav-link, .mobile-nav-link, .lp
 }
 
 html {
-  scroll-behavior: smooth;
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
   width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:focus-within {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
@@ -117,9 +123,11 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  overflow-x: hidden;
+  overflow-x: clip;
   width: 100%;
   background-color: var(--color-bg-dark);
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
 }
 
 main {
@@ -188,7 +196,9 @@ button {
   z-index: 1000;
   background: transparent;
   border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-  transition: background var(--transition-medium), border-color var(--transition-medium), box-shadow var(--transition-medium), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background var(--transition-medium), border-color var(--transition-medium), box-shadow var(--transition-medium), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
 }
 
 .site-header.scrolled,
@@ -219,7 +229,7 @@ button {
 }
 
 .site-header.header-hidden {
-  transform: translateY(-100%);
+  transform: translate3d(0, -100%, 0);
 }
 
 .header-inner {
@@ -559,6 +569,11 @@ button {
   height: 100%;
   z-index: 1;
   overflow: hidden;
+  pointer-events: none !important;
+}
+
+.hero-media-video {
+  pointer-events: none !important;
 }
 
 .hero-media-img {
@@ -569,6 +584,7 @@ button {
   transform: scale(1.05);
   animation: heroKenBurns 24s ease-in-out infinite alternate;
   filter: brightness(0.65) contrast(1.1);
+  pointer-events: none !important;
 }
 
 @keyframes heroKenBurns {
@@ -585,6 +601,114 @@ button {
   height: 100%;
   z-index: 2;
   background: rgba(0, 0, 0, 0.45);
+  pointer-events: none !important;
+}
+
+/* ==========================================================================
+   CLIENT MARQUEE IN HERO
+   ========================================================================== */
+.client-marquee-container {
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  padding: 1.5rem 0 0 0;
+  position: relative;
+  touch-action: pan-y !important;
+}
+
+.client-marquee-container::before,
+.client-marquee-container::after {
+  display: none !important;
+}
+
+.client-marquee-track {
+  display: flex;
+  gap: 1.5rem;
+  width: max-content;
+  animation: scrollClients 45s linear infinite;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  touch-action: pan-y !important;
+}
+
+.client-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes scrollClients {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(calc(-50% - 0.75rem), 0, 0);
+  }
+}
+
+.marquee-logo-item {
+  flex: 0 0 150px;
+  height: 100px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0.4rem 0.4rem;
+  text-align: center;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+  user-select: none;
+  box-sizing: border-box;
+  touch-action: pan-y !important;
+}
+
+.marquee-logo-item:hover {
+  transform: translateY(-5px);
+  border-color: #d92727;
+  box-shadow: 0 10px 24px rgba(217, 39, 39, 0.08);
+}
+
+.marquee-logo-wrapper {
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 0.2rem;
+}
+
+.marquee-logo-wrapper img {
+  max-width: 130px;
+  max-height: 50px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+  pointer-events: none;
+}
+
+.marquee-logo-item:hover .marquee-logo-wrapper img {
+  transform: scale(1.04);
+}
+
+.marquee-name {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #111827;
+  margin: 0;
+  line-height: 1.3;
+}
+
+/* Touch-device protection: Marquee cards must never block vertical scrolling */
+@media (max-width: 768px) {
+  .client-marquee-container,
+  .client-marquee-track,
+  .marquee-logo-item {
+    pointer-events: none !important;
+    touch-action: pan-y !important;
+  }
 }
 
 .hero-content-wrapper {
@@ -1301,6 +1425,7 @@ button {
   width: 100%;
   padding: 8px 6px 12px;
   margin-top: -4px;
+  touch-action: pan-y !important;
 }
 .lp-arrow {
   position: absolute;
@@ -1334,6 +1459,9 @@ button {
   display: flex;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   width: 100%;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  touch-action: pan-y !important;
 }
 .lp-card {
     min-width: 100%;
@@ -1518,18 +1646,21 @@ button {
     margin-right: auto;
   }
 
-  /* Force Hero to 100vh and ensure layout accommodates carousel perfectly */
+  /* Force Hero to min-height 100svh and ensure layout accommodates marquee comfortably */
   .bechtel-hero {
-    height: 100svh !important; 
-    min-height: 100svh !important;
+    min-height: 100svh !important; 
+    height: auto !important;
     display: flex;
     flex-direction: column;
     justify-content: center;
+    padding-top: 110px !important;
+    padding-bottom: 145px !important;
   }
 
-  /* Make sure the carousel at bottom stays perfectly in view */
+  /* Make sure the marquee at bottom stays cleanly positioned without overlapping content */
   .bechtel-hero > div[style*="bottom: 1.5rem"] {
     bottom: 0.75rem !important;
+    pointer-events: none !important;
   }
   
   .hero-text-col {
