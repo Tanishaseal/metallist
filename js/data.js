@@ -221,7 +221,8 @@ const METALLIST_DATA = {
     { id: 'add_4', client: 'Lalbaba', state: 'West Bengal', city: 'Haldia', lat: 22.0667, lng: 88.0698, description: 'Engineering Consultancy of Centralized Water Utility (Cooling Water : RAW/RO/SOFT Water, ETP) System', isLive: true },
     { id: 'add_5', client: 'MAGOTTEAUX INDUSTRIES', state: 'Gujarat', city: 'Rajkot', lat: 22.3039, lng: 70.8022, description: 'Feasibility and the Scope of Services, which together define the agreed scope, deliverables, technical requirements and commercial basis of the services', isLive: true },
     { id: 'add_6', client: 'Nirmal Wires', state: 'West Bengal', city: 'Deulti', lat: 22.4571, lng: 87.9734, description: 'Techno Economical Feasibility report for smaller diameter Steel Wire Ropes', isLive: true },
-    { id: 'add_7', client: 'Grant Thornton', state: 'Chattisgarh', city: '', lat: 21.2514, lng: 81.6296, description: 'Technical feasibility of 9MTPA Iron Ore Processing Plant and 9MTPA Pellet Plant', isLive: true }
+    { id: 'add_7', client: 'Grant Thornton', state: 'Chattisgarh', city: '', lat: 21.2514, lng: 81.6296, description: 'Technical feasibility of 9MTPA Iron Ore Processing Plant and 9MTPA Pellet Plant', isLive: true },
+    { id: 'add_8', client: 'JSW (Jharsuguda)', state: 'Odisha', city: 'Jharsuguda', lat: 21.8554, lng: 84.0062, description: 'CONSULTANCY SERVICES, TYPE : INSPECTION OF EQUIPMENT<br>1. Analysing the process parameters, Raw material analysis, documents, and discussions with concerned operation dept.<br>2. Root cause analysis of the Furnace Frequent internal slipping and hanging and solutions to overcome it in high production rate.' }
   ],
 
   // Timeline roadmap achievements from slide 14
