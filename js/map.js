@@ -174,6 +174,38 @@ function initProjectMap() {
     });
   }
 
+  function formatDescriptionHtml(rawDesc) {
+    if (!rawDesc) return '';
+
+    // Split paragraphs if double <br> exists
+    const sections = rawDesc.split(/<br\s*\/?>\s*<br\s*\/?>/gi).map(s => s.trim()).filter(Boolean);
+
+    return sections.map(section => {
+      // Split each section by single <br>
+      const lines = section.split(/<br\s*\/?>/gi).map(s => s.trim()).filter(Boolean);
+
+      return lines.map(line => {
+        const isBullet = /^[•\-\*]/.test(line);
+        const cleanText = line.replace(/^[•\-\*\s]+/, '').trim();
+
+        if (isBullet) {
+          return `
+            <div class="desc-bullet-row">
+              <span class="desc-bullet-dot"></span>
+              <span class="desc-bullet-text">${cleanText}</span>
+            </div>
+          `;
+        } else {
+          return `
+            <div class="desc-paragraph">
+              ${cleanText}
+            </div>
+          `;
+        }
+      }).join('');
+    }).join('');
+  }
+
   function renderDetails() {
     let projsToShow = [];
     if (activeProjectId) {
@@ -203,24 +235,28 @@ function initProjectMap() {
 
     // Use flex-start so content starts at top and scrollbar NEVER clips top content
     detailsPanel.style.justifyContent = 'flex-start';
-    detailsPanel.style.padding = '1.25rem 1.25rem';
+    detailsPanel.style.padding = '1.75rem 1.4rem';
     detailsPanel.scrollTop = 0;
 
     let html = '';
     
     projsToShow.forEach((proj, index) => {
       const liveBadge = proj.isLive 
-        ? `<div style="display: inline-flex; align-items: center; background-color: #D1FAE5; color: #10B981; padding: 5px 14px; border-radius: 24px; font-size: 0.9rem; font-weight: 800; margin-bottom: 0.75rem;"><div class="pulsing-live-dot" style="width: 9px; height: 9px; background-color: #10B981; border-radius: 50%; margin-right: 8px;"></div>LIVE</div>` 
+        ? `<div style="display: inline-flex; align-items: center; background-color: #D1FAE5; color: #065F46; border: 1px solid #A7F3D0; padding: 4px 14px; border-radius: 9999px; font-size: 0.85rem; font-weight: 800; margin-bottom: 1.15rem;"><div class="pulsing-live-dot" style="width: 8px; height: 8px; background-color: #10B981; border-radius: 50%; margin-right: 7px;"></div>LIVE</div>` 
         : '';
         
       const isLast = index === projsToShow.length - 1;
+      const formattedDesc = formatDescriptionHtml(proj.description);
+
       html += `
-        <div class="project-details-content" style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; margin-bottom: ${isLast ? '0.5rem' : '1.75rem'}; padding-bottom: ${isLast ? '0.5rem' : '1.25rem'}; ${isLast ? '' : 'border-bottom: 1px solid rgba(0,0,0,0.1);'}">
-          <h3 class="detail-project-title" style="font-size: 1.35rem; font-weight: 800; color: #000; margin-bottom: 0.4rem; font-family: var(--font-heading);">${proj.client}</h3>
+        <div class="project-details-content" style="display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; margin-bottom: ${isLast ? '0.5rem' : '2.25rem'}; padding-bottom: ${isLast ? '0.5rem' : '2rem'}; ${isLast ? '' : 'border-bottom: 1px solid rgba(0,0,0,0.15);'}; width: 100%;">
+          <h3 class="detail-project-title" style="font-size: 1.35rem; font-weight: 800; color: #0f172a; margin-bottom: ${proj.isLive ? '0.65rem' : '1.15rem'}; line-height: 1.35; font-family: var(--font-heading); text-align: center; width: 100%;">${proj.client}</h3>
           ${liveBadge}
-          <div style="font-size: 0.92rem; color: #374151; line-height: 1.6; max-width: 100%;">
-            <strong style="display: block; margin-bottom: 0.4rem; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: #111827;">Project Scope & Description:</strong>
-            <div style="text-align: left; padding-left: 0.5rem;">${proj.description}</div>
+          <div style="width: 100%; display: flex; flex-direction: column;">
+            <strong style="display: block; margin-bottom: 0.95rem; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.07em; color: #111827; text-align: center;">Project Scope & Description:</strong>
+            <div style="width: 100%; padding: 0 0.25rem;">
+              ${formattedDesc}
+            </div>
           </div>
         </div>
       `;
