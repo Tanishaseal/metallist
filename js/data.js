@@ -189,6 +189,7 @@ const METALLIST_DATA = {
     { id: '17_5', client: 'Welspun Steel Ltd. Anjar, Gujarat', state: 'Gujarat', city: 'Anjar', lat: 23.1119, lng: 70.0270, description: 'Operational & Cost improvement of Plant capacity 0.3MT/y' },
     { id: '17_6', client: 'Electrosteel Steels Ltd. Bokaro', state: 'Jharkhand', city: 'Bokaro', lat: 23.6693, lng: 86.1511, description: 'Improvement of Productivity, Quality, Cost at the Steel Melt Shop & Rolling Mills.' },
     { id: '17_7', client: 'SAIL / ISP, Burnpur', state: 'West Bengal', city: 'Burnpur', lat: 23.6823, lng: 86.9363, description: 'Improvement of wire rod coils quality' },
+    { id: 'sail_dsp', client: 'SAIL / DSP, Durgapur', state: 'West Bengal', city: 'Durgapur', lat: 23.5284, lng: 87.2986, description: '• Consultant for rebuilding of evaporator section of Ammonium Sulphate Plant in Coal Chemical Plant of DSP<br>• Responsible for completion of the entire job incl. coordination with other agencies' },
     { id: '17_8', client: 'Ajar Amar Concast Steel, Ludhiana', state: 'Punjab', city: 'Ludhiana', lat: 30.9012, lng: 75.8575, description: 'Operational & quality improvement of Alloy & Spring steel', isLive: true },
     { id: '17_9', client: 'SAIL, Salem', state: 'Tamil Nadu', city: 'Salem', lat: 11.6643, lng: 78.1460, description: 'Consultancy Work' },
     { id: '17_10', client: 'K.J.Steel, Jalandhar', state: 'Punjab', city: 'Jalandhar', lat: 31.3260, lng: 75.5762, description: '• Development of plant (productivity / quality / cost reduction)', isLive: true },
