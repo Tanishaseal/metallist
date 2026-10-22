@@ -281,7 +281,7 @@ const METALLIST_DATA = {
     { id: 'add_6', client: 'Nirmal Wires', state: 'West Bengal', city: 'Deulti', lat: 22.4571, lng: 87.9734, description: '• Techno-Economical Feasibility report for smaller diameter Steel Wire Ropes', isLive: true },
     { id: 'add_7', client: 'Grant Thornton', state: 'Chattisgarh', city: '', lat: 21.2514, lng: 81.6296, description: '• Technical Feasibility for 9 MTPA Iron Ore Processing Plant<br>• Technical Feasibility for 9 MTPA Pellet Plant', isLive: true },
     { id: 'add_8', client: 'JSW (Jharsuguda)', state: 'Odisha', city: 'Jharsuguda', lat: 21.8554, lng: 84.0062, description: 'Consultancy services for equipment inspection and furnace operational optimization to achieve stable, high-production output.<br><br>• Comprehensive analysis of process parameters, raw materials, operational documents, and discussions with the operations team.<br>• Root cause analysis of frequent furnace internal slipping and hanging, delivering targeted solutions for sustained high-rate production.' },
-    { id: 'add_9', client: 'KCL-Adani', state: 'Gujarat', city: 'Mundra', lat: 22.8389, lng: 69.7258, description: '• Design & Engineering for 235 KTPA COPPER ROD PLANT (PCR 2)', isLive: true }
+    { id: 'add_9', client: 'Adani', state: 'Gujarat', city: 'Mundra', lat: 22.8389, lng: 69.7258, description: '• Design & Engineering for 235 KTPA COPPER ROD PLANT (PCR 2) at KCL-Adani at Mundra, Gujarat', isLive: true }
   ],
 
   // Timeline roadmap achievements from slide 14
@@ -543,7 +543,7 @@ const METALLIST_DATA = {
     { name: "Suryadev Alloys & Power", type: "Alloy & Power Complex" },
     { name: "Ajar Amar Steel Concast", type: "Concast Steel" },
     { name: "Nirmal", type: "Wire & Steel Products" },
-    { name: "KCL-Adani (Adani Group)", type: "Copper & Infrastructure Giant" }
+    { name: "Adani", type: "Copper & Infrastructure Giant" }
   ],
 
   // Interactive Services Infographic Data
