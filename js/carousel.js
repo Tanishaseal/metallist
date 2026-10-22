@@ -51,7 +51,7 @@ function initTeamCarousel() {
           ${member.conglomerates.map(c => `<span class="popup-tag">${c}</span>`).join('')}
         </div>
         ` : ''}
-        <span class="popup-hint">Click card to open full profile in new tab ↗</span>
+        <span class="popup-hint">Click to view full profile ↗</span>
       </div>
     `;
 

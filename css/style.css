@@ -1728,11 +1728,13 @@ button {
 }
 
 /* Make footer logo slightly larger on desktop */
-.site-footer .brand-logo img {
-  height: 60px !important;
-  min-height: 60px !important;
-  max-height: 60px !important;
-  transition: all var(--transition-medium);
+@media (min-width: 641px) {
+  .site-footer .brand-logo img {
+    height: 60px !important;
+    min-height: 60px !important;
+    max-height: 60px !important;
+    transition: all var(--transition-medium);
+  }
 }
 
 /* ==========================================================================

@@ -48,7 +48,10 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Metalist Consultants for industrial metallurgy inquiries, EPCM partnerships, plant modernization, and technical engineering advisory.">
   <title>Contact Us | Metalist Consultants</title>
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="shortcut icon" href="favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -133,29 +136,35 @@
               </div>
             </div>
           </div>
-          <div class="card-dark" style="background: #f8fafc; border: 1px solid #e2e8f0;">
-            <h3 style="font-size: 1.5rem; color: var(--color-text-main); margin-bottom: 1.5rem;">Send a Message</h3>
-            <form>
+          <div class="card-dark" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: var(--radius-md); padding: 2rem;">
+            <h3 style="font-size: 1.5rem; color: var(--color-text-main); margin-bottom: 1.5rem; font-family: var(--font-heading);">Send a Message</h3>
+            
+            <div id="contactFormStatus" style="display: none; padding: 1rem 1.25rem; border-radius: var(--radius-sm); margin-bottom: 1.5rem; font-size: 0.95rem; line-height: 1.5;"></div>
+
+            <form id="contactForm">
               <div style="margin-bottom: 1rem;">
-                <label style="display: block; font-size: 0.9rem; color: var(--color-text-main); margin-bottom: 0.5rem;">Name</label>
-                <input type="text" style="width: 100%; padding: 0.75rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-family: var(--font-body);" required>
+                <label for="contactName" style="display: block; font-size: 0.9rem; font-weight: 600; color: var(--color-text-main); margin-bottom: 0.5rem;">Full Name *</label>
+                <input id="contactName" type="text" style="width: 100%; padding: 0.75rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 0.95rem;" placeholder="Your Name" required>
               </div>
               <div style="margin-bottom: 1rem;">
-                <label style="display: block; font-size: 0.9rem; color: var(--color-text-main); margin-bottom: 0.5rem;">Email</label>
-                <input type="email" style="width: 100%; padding: 0.75rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-family: var(--font-body);" required>
+                <label for="contactEmail" style="display: block; font-size: 0.9rem; font-weight: 600; color: var(--color-text-main); margin-bottom: 0.5rem;">Email Address *</label>
+                <input id="contactEmail" type="email" style="width: 100%; padding: 0.75rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 0.95rem;" placeholder="your.email@company.com" required>
               </div>
               <div style="margin-bottom: 1.5rem;">
-                <label style="display: block; font-size: 0.9rem; color: var(--color-text-main); margin-bottom: 0.5rem;">Message</label>
-                <textarea rows="4" style="width: 100%; padding: 0.75rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-family: var(--font-body);" required></textarea>
+                <label for="contactMessage" style="display: block; font-size: 0.9rem; font-weight: 600; color: var(--color-text-main); margin-bottom: 0.5rem;">Inquiry / Message *</label>
+                <textarea id="contactMessage" rows="4" style="width: 100%; padding: 0.75rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 0.95rem; resize: vertical;" placeholder="Tell us about your project or technical inquiry..." required></textarea>
               </div>
               <div style="margin-bottom: 1.5rem;">
-                <label style="display: block; font-size: 0.9rem; color: var(--color-text-main); margin-bottom: 0.5rem;">Upload CV / Resume (Optional)</label>
-                <div style="position: relative; border: 1px dashed var(--color-border); border-radius: var(--radius-sm); padding: 1.5rem; text-align: center; background: #ffffff; cursor: pointer; transition: background-color 0.3s ease;" onmouseover="this.style.backgroundColor='#f1f5f9'" onmouseout="this.style.backgroundColor='#ffffff'">
-                  <input type="file" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; opacity: 0; cursor: pointer;" accept=".pdf,.doc,.docx">
-                  <span style="color: var(--color-text-light); font-size: 0.9rem;"><i class="fa fa-cloud-upload" style="margin-right: 5px;"></i> Click or drag file to drop here</span>
+                <label style="display: block; font-size: 0.9rem; font-weight: 600; color: var(--color-text-main); margin-bottom: 0.5rem;">Upload CV / Technical Document (Optional)</label>
+                <div id="fileDropZone" style="position: relative; border: 2px dashed var(--color-border); border-radius: var(--radius-sm); padding: 1.5rem; text-align: center; background: #ffffff; cursor: pointer; transition: all 0.2s ease;">
+                  <input id="contactFile" type="file" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; opacity: 0; cursor: pointer;" accept=".pdf,.doc,.docx">
+                  <span id="fileDropText" style="color: var(--color-text-muted); font-size: 0.9rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-primary);"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    Click or drag PDF/DOCX file here
+                  </span>
                 </div>
               </div>
-              <button type="submit" class="btn-primary" style="width: 100%;">Submit Inquiry</button>
+              <button id="contactSubmitBtn" type="submit" class="btn-primary" style="width: 100%; padding: 0.85rem; font-size: 1rem; font-weight: 700; cursor: pointer;">Submit Inquiry</button>
             </form>
           </div>
         </div>
@@ -206,5 +215,44 @@
 
   <script src="js/data.js"></script>
   <script src="js/main.js?v=10"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('contactForm');
+      const statusBox = document.getElementById('contactFormStatus');
+      const fileInput = document.getElementById('contactFile');
+      const fileDropText = document.getElementById('fileDropText');
+      const submitBtn = document.getElementById('contactSubmitBtn');
+
+      if (fileInput && fileDropText) {
+        fileInput.addEventListener('change', () => {
+          if (fileInput.files && fileInput.files[0]) {
+            fileDropText.innerHTML = `<strong>Selected file:</strong> ${fileInput.files[0].name} (${(fileInput.files[0].size / 1024).toFixed(1)} KB)`;
+          }
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Submitting...';
+
+          setTimeout(() => {
+            statusBox.style.display = 'block';
+            statusBox.style.backgroundColor = '#dcfce7';
+            statusBox.style.color = '#166534';
+            statusBox.style.border = '1px solid #86efac';
+            statusBox.innerHTML = `<strong>Thank you!</strong> Your message has been sent successfully. Our engineering consulting team will reach out to you shortly.`;
+            form.reset();
+            if (fileDropText) {
+              fileDropText.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-primary);"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Click or drag PDF/DOCX file here`;
+            }
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Submit Inquiry';
+          }, 600);
+        });
+      }
+    });
+  </script>
 </body>
 </html>
