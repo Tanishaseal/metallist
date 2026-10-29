@@ -84,7 +84,7 @@ document.addEventListener('DOMContentLoaded', () => {
       
       <div class="modal-section">
         <h4>Education</h4>
-        <p>${educationHTML}</p>
+        ${educationHTML}
       </div>
 
       <div class="modal-section">
@@ -94,7 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       <div class="modal-section">
         <h4>Professional Background</h4>
-        <p>${backgroundHTML}</p>
+        ${backgroundHTML}
       </div>
     `;
 

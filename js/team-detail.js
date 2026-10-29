@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let backgroundHTML = '';
   if (cv && cv.background) {
-    backgroundHTML = `<p style="margin: 0; line-height: 1.6;">${cv.background}</p>`;
+    backgroundHTML = `<div style="margin: 0; line-height: 1.6;">${cv.background}</div>`;
   } else if (member.achievements && member.achievements.length > 0) {
     backgroundHTML = `<ul style="padding-left: 1.25rem; margin: 0; line-height: 1.6;">${member.achievements.map(a => `<li style="margin-bottom: 0.5rem;">${a}</li>`).join('')}</ul>`;
   }

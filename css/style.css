@@ -327,6 +327,7 @@ button {
   display: flex;
   align-items: center;
   gap: 2.5rem;
+  margin-left: auto;
 }
 
 @media (max-width: 1200px) and (min-width: 1025px) {
@@ -397,7 +398,126 @@ button {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 1.25rem;
+  margin-left: 1.25rem;
+  flex-shrink: 0;
+}
+
+/* 15 Years Celebration Emblem in Header */
+.header-15years-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1020;
+  text-decoration: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.header-15years-img {
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  display: block;
+  /* Luminous golden glow - bright, radiant, and attractive */
+  filter: brightness(1.1) drop-shadow(0 0 14px rgba(255, 215, 0, 0.95)) drop-shadow(0 0 28px rgba(245, 158, 11, 0.75)) drop-shadow(0 3px 10px rgba(0, 0, 0, 0.4));
+  animation: emblemRiseAndDescend 8.6s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+  transform-origin: center bottom;
+  will-change: transform, opacity, filter;
+  transition: transform 0.3s ease, filter 0.3s ease;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.header-15years-wrapper:hover .header-15years-img {
+  animation-play-state: paused;
+  transform: translateY(0) scale(1.08) !important;
+  filter: brightness(1.22) drop-shadow(0 0 24px rgba(255, 215, 0, 1)) drop-shadow(0 0 42px rgba(245, 158, 11, 0.95)) drop-shadow(0 6px 16px rgba(0, 0, 0, 0.5)) !important;
+}
+
+/* Keyframes: Smooth rise from hiding, stays for 6 seconds with radiant golden glow, descends back down, loops smoothly */
+@keyframes emblemRiseAndDescend {
+  0% {
+    transform: translateY(38px) scale(0.85);
+    opacity: 0;
+    filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.4)) drop-shadow(0 0 12px rgba(245, 158, 11, 0.3));
+    pointer-events: none;
+  }
+  9.3% {
+    /* ~0.8s: Smoothly rises up into view */
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    filter: brightness(1.1) drop-shadow(0 0 14px rgba(255, 215, 0, 0.95)) drop-shadow(0 0 28px rgba(245, 158, 11, 0.75)) drop-shadow(0 3px 10px rgba(0, 0, 0, 0.4));
+    pointer-events: auto;
+  }
+  44.2% {
+    /* ~3.8s: Midway during the 6-second stay - vivid luminous breathing glow */
+    transform: translateY(0) scale(1.04);
+    opacity: 1;
+    filter: brightness(1.18) drop-shadow(0 0 20px rgba(255, 215, 0, 1)) drop-shadow(0 0 38px rgba(245, 158, 11, 0.9)) drop-shadow(0 4px 14px rgba(0, 0, 0, 0.45));
+    pointer-events: auto;
+  }
+  79.1% {
+    /* ~6.8s: Exactly 6 seconds stationary stay completed (0.8s to 6.8s) */
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    filter: brightness(1.1) drop-shadow(0 0 14px rgba(255, 215, 0, 0.95)) drop-shadow(0 0 28px rgba(245, 158, 11, 0.75)) drop-shadow(0 3px 10px rgba(0, 0, 0, 0.4));
+    pointer-events: auto;
+  }
+  88.4% {
+    /* ~7.6s: Smoothly descends back down into hiding */
+    transform: translateY(38px) scale(0.85);
+    opacity: 0;
+    filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.4)) drop-shadow(0 0 12px rgba(245, 158, 11, 0.3));
+    pointer-events: none;
+  }
+  100% {
+    /* ~8.6s: Rests hidden before repeating the loop */
+    transform: translateY(38px) scale(0.85);
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* Responsive scaling for all screen sizes */
+@media (max-width: 1200px) and (min-width: 1025px) {
+  .header-15years-img {
+    width: 68px;
+    height: 68px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .header-actions {
+    margin-left: auto;
+    gap: 0.85rem;
+  }
+  .header-15years-img {
+    width: 58px;
+    height: 58px;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-actions {
+    gap: 0.65rem;
+  }
+  .header-15years-img {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-actions {
+    gap: 0.4rem;
+  }
+  .header-15years-img {
+    width: 42px;
+    height: 42px;
+  }
 }
 
 .btn-primary {
