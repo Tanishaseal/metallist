@@ -240,6 +240,13 @@ button {
   padding: 10px 0;
 }
 
+.site-header .container.header-inner,
+.site-header .header-inner {
+  max-width: 100%;
+  padding-left: clamp(1.25rem, 3.5vw, 3.5rem);
+  padding-right: clamp(1.25rem, 3.5vw, 3.5rem);
+}
+
 /* Brand Logo */
 .brand-logo {
   display: flex;
@@ -394,12 +401,12 @@ button {
   transform-origin: left;
 }
 
-/* Header Action Buttons */
+/* Header Action Buttons - Positioned at rightmost side of navigation bar */
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
-  margin-left: 1.25rem;
+  gap: 1.5rem;
+  margin-left: clamp(2.5rem, 4.5vw, 5rem);
   flex-shrink: 0;
 }
 
@@ -417,12 +424,17 @@ button {
 }
 
 .header-15years-img {
-  width: 76px;
-  height: 76px;
+  width: 102px;
+  height: 102px;
   object-fit: contain;
   display: block;
-  /* Luminous golden glow - bright, radiant, and attractive */
-  filter: brightness(1.1) drop-shadow(0 0 14px rgba(255, 215, 0, 0.95)) drop-shadow(0 0 28px rgba(245, 158, 11, 0.75)) drop-shadow(0 3px 10px rgba(0, 0, 0, 0.4));
+  /* Ultra-luminous golden brilliance - dazzling, bright, prestigious and attractive */
+  filter: brightness(1.28) contrast(1.14) saturate(1.25)
+          drop-shadow(0 0 10px rgba(255, 255, 200, 0.95))
+          drop-shadow(0 0 22px rgba(255, 215, 0, 0.95))
+          drop-shadow(0 0 42px rgba(245, 158, 11, 0.85))
+          drop-shadow(0 0 65px rgba(251, 191, 36, 0.55))
+          drop-shadow(0 4px 14px rgba(0, 0, 0, 0.45));
   animation: emblemRiseAndDescend 8.6s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
   transform-origin: center bottom;
   will-change: transform, opacity, filter;
@@ -433,14 +445,19 @@ button {
 
 .header-15years-wrapper:hover .header-15years-img {
   animation-play-state: paused;
-  transform: translateY(0) scale(1.08) !important;
-  filter: brightness(1.22) drop-shadow(0 0 24px rgba(255, 215, 0, 1)) drop-shadow(0 0 42px rgba(245, 158, 11, 0.95)) drop-shadow(0 6px 16px rgba(0, 0, 0, 0.5)) !important;
+  transform: translateY(0) scale(1.1) !important;
+  filter: brightness(1.38) contrast(1.2) saturate(1.35)
+          drop-shadow(0 0 16px rgba(255, 255, 230, 1))
+          drop-shadow(0 0 32px rgba(255, 215, 0, 1))
+          drop-shadow(0 0 58px rgba(245, 158, 11, 1))
+          drop-shadow(0 0 85px rgba(251, 191, 36, 0.8))
+          drop-shadow(0 6px 18px rgba(0, 0, 0, 0.55)) !important;
 }
 
-/* Keyframes: Smooth rise from hiding, stays for 6 seconds with radiant golden glow, descends back down, loops smoothly */
+/* Keyframes: Smooth rise from hiding, stays for 6 seconds with ultra-bright golden radiance, descends back down, loops smoothly */
 @keyframes emblemRiseAndDescend {
   0% {
-    transform: translateY(38px) scale(0.85);
+    transform: translateY(44px) scale(0.85);
     opacity: 0;
     filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.4)) drop-shadow(0 0 12px rgba(245, 158, 11, 0.3));
     pointer-events: none;
@@ -449,33 +466,48 @@ button {
     /* ~0.8s: Smoothly rises up into view */
     transform: translateY(0) scale(1);
     opacity: 1;
-    filter: brightness(1.1) drop-shadow(0 0 14px rgba(255, 215, 0, 0.95)) drop-shadow(0 0 28px rgba(245, 158, 11, 0.75)) drop-shadow(0 3px 10px rgba(0, 0, 0, 0.4));
+    filter: brightness(1.28) contrast(1.14) saturate(1.25)
+            drop-shadow(0 0 10px rgba(255, 255, 200, 0.95))
+            drop-shadow(0 0 22px rgba(255, 215, 0, 0.95))
+            drop-shadow(0 0 42px rgba(245, 158, 11, 0.85))
+            drop-shadow(0 0 65px rgba(251, 191, 36, 0.55))
+            drop-shadow(0 4px 14px rgba(0, 0, 0, 0.45));
     pointer-events: auto;
   }
   44.2% {
     /* ~3.8s: Midway during the 6-second stay - vivid luminous breathing glow */
-    transform: translateY(0) scale(1.04);
+    transform: translateY(0) scale(1.05);
     opacity: 1;
-    filter: brightness(1.18) drop-shadow(0 0 20px rgba(255, 215, 0, 1)) drop-shadow(0 0 38px rgba(245, 158, 11, 0.9)) drop-shadow(0 4px 14px rgba(0, 0, 0, 0.45));
+    filter: brightness(1.36) contrast(1.18) saturate(1.3)
+            drop-shadow(0 0 14px rgba(255, 255, 220, 1))
+            drop-shadow(0 0 28px rgba(255, 215, 0, 1))
+            drop-shadow(0 0 52px rgba(245, 158, 11, 0.95))
+            drop-shadow(0 0 80px rgba(251, 191, 36, 0.7))
+            drop-shadow(0 6px 18px rgba(0, 0, 0, 0.5));
     pointer-events: auto;
   }
   79.1% {
     /* ~6.8s: Exactly 6 seconds stationary stay completed (0.8s to 6.8s) */
     transform: translateY(0) scale(1);
     opacity: 1;
-    filter: brightness(1.1) drop-shadow(0 0 14px rgba(255, 215, 0, 0.95)) drop-shadow(0 0 28px rgba(245, 158, 11, 0.75)) drop-shadow(0 3px 10px rgba(0, 0, 0, 0.4));
+    filter: brightness(1.28) contrast(1.14) saturate(1.25)
+            drop-shadow(0 0 10px rgba(255, 255, 200, 0.95))
+            drop-shadow(0 0 22px rgba(255, 215, 0, 0.95))
+            drop-shadow(0 0 42px rgba(245, 158, 11, 0.85))
+            drop-shadow(0 0 65px rgba(251, 191, 36, 0.55))
+            drop-shadow(0 4px 14px rgba(0, 0, 0, 0.45));
     pointer-events: auto;
   }
   88.4% {
     /* ~7.6s: Smoothly descends back down into hiding */
-    transform: translateY(38px) scale(0.85);
+    transform: translateY(44px) scale(0.85);
     opacity: 0;
     filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.4)) drop-shadow(0 0 12px rgba(245, 158, 11, 0.3));
     pointer-events: none;
   }
   100% {
     /* ~8.6s: Rests hidden before repeating the loop */
-    transform: translateY(38px) scale(0.85);
+    transform: translateY(44px) scale(0.85);
     opacity: 0;
     pointer-events: none;
   }
@@ -483,9 +515,12 @@ button {
 
 /* Responsive scaling for all screen sizes */
 @media (max-width: 1200px) and (min-width: 1025px) {
+  .header-actions {
+    margin-left: clamp(1.5rem, 3vw, 3rem);
+  }
   .header-15years-img {
-    width: 68px;
-    height: 68px;
+    width: 88px;
+    height: 88px;
   }
 }
 
@@ -495,8 +530,8 @@ button {
     gap: 0.85rem;
   }
   .header-15years-img {
-    width: 58px;
-    height: 58px;
+    width: 76px;
+    height: 76px;
   }
 }
 
@@ -505,8 +540,8 @@ button {
     gap: 0.65rem;
   }
   .header-15years-img {
-    width: 50px;
-    height: 50px;
+    width: 64px;
+    height: 64px;
   }
 }
 
@@ -515,8 +550,8 @@ button {
     gap: 0.4rem;
   }
   .header-15years-img {
-    width: 42px;
-    height: 42px;
+    width: 52px;
+    height: 52px;
   }
 }
 
