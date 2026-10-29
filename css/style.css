@@ -424,8 +424,8 @@ button {
 }
 
 .header-15years-img {
-  width: 104px;
-  height: 104px;
+  width: 130px;
+  height: 100px;
   object-fit: contain;
   display: block;
   /* Ultra-luminous golden brilliance - dazzling, bright, prestigious and attractive */
@@ -523,8 +523,8 @@ button {
     margin-left: clamp(1.5rem, 3vw, 3rem);
   }
   .header-15years-img {
-    width: 92px;
-    height: 92px;
+    width: 118px;
+    height: 90px;
   }
 }
 
@@ -534,8 +534,8 @@ button {
     gap: 0.85rem;
   }
   .header-15years-img {
-    width: 90px;
-    height: 90px;
+    width: 108px;
+    height: 84px;
   }
 }
 
@@ -544,8 +544,8 @@ button {
     gap: 0.75rem;
   }
   .header-15years-img {
-    width: 86px;
-    height: 86px;
+    width: 98px;
+    height: 76px;
   }
 }
 
@@ -554,8 +554,8 @@ button {
     gap: 0.55rem;
   }
   .header-15years-img {
-    width: 82px;
-    height: 82px;
+    width: 88px;
+    height: 68px;
   }
 }
 
