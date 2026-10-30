@@ -243,7 +243,7 @@ function initFastNavigation() {
   const prefetched = new Set();
 
   function prefetch(url) {
-    if (!url || prefetched.has(url) || url.startsWith('#') || url.startsWith('mailto:') || url.startsWith('tel:')) return;
+    if (!url || prefetched.has(url) || url.startsWith('#') || url.startsWith('mailto:') || url.startsWith('tel:') || window.location.protocol === 'file:') return;
     try {
       const parsed = new URL(url, window.location.href);
       if (parsed.origin !== window.location.origin) return;

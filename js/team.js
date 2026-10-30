@@ -15,8 +15,11 @@ document.addEventListener('DOMContentLoaded', () => {
     METALLIST_DATA.directors.forEach((director) => {
       const card = document.createElement('div');
       card.className = 'team-grid-card';
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-label', `View executive profile for ${director.name}`);
       
-      // We store director data as JSON in data attribute for the click handler
+      // Store director data for click handler
       card.dataset.director = JSON.stringify(director);
 
       card.innerHTML = `
@@ -33,6 +36,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
       card.addEventListener('click', () => {
         openModal(director);
+      });
+
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openModal(director);
+        }
       });
 
       teamGridContainer.appendChild(card);
@@ -95,6 +105,13 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="modal-section">
         <h4>Professional Background</h4>
         ${backgroundHTML}
+      </div>
+
+      <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(0,0,0,0.08); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <span style="font-size: 0.88rem; color: var(--color-text-muted);">Shareable permanent URL</span>
+        <a href="team-detail.html?id=${encodeURIComponent(director.id)}" class="btn-primary" style="font-size: 0.88rem; padding: 0.55rem 1.25rem; text-decoration: none; border-radius: 6px;">
+          Open Dedicated Profile Page ↗
+        </a>
       </div>
     `;
 

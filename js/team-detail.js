@@ -9,13 +9,38 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!container) return;
 
   const params = new URLSearchParams(window.location.search);
-  const memberId = params.get('id') || 'somnath-guha';
-
   const directors = window.METALLIST_DATA ? window.METALLIST_DATA.directors : [];
-  const member = directors.find(m => m.id === memberId) || directors[0];
+  let member = null;
+
+  if (params.has('id') && params.get('id').trim() !== '') {
+    const rawId = params.get('id').trim().toLowerCase();
+    member = directors.find(m => 
+      m.id.toLowerCase() === rawId || 
+      m.name.toLowerCase().includes(rawId.replace(/-/g, ' '))
+    );
+
+    if (!member) {
+      document.title = 'Profile Not Found | Metalist Consultants';
+      container.innerHTML = `
+        <div style="background: #ffffff; border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 3.5rem 2rem; text-align: center; box-shadow: var(--shadow-sm);">
+          <div style="font-size: 3rem; margin-bottom: 1rem;">🔍</div>
+          <h2 style="font-family: var(--font-heading); font-size: 1.8rem; font-weight: 800; color: var(--color-text-main); margin-bottom: 0.75rem;">Profile Not Found</h2>
+          <p style="color: var(--color-text-muted); font-size: 1.05rem; max-width: 500px; margin: 0 auto 2rem; line-height: 1.6;">
+            The requested executive profile could not be located in our directory.
+          </p>
+          <a href="team.html" class="btn-primary" style="display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none;">
+            Return to Team Directory
+          </a>
+        </div>
+      `;
+      return;
+    }
+  } else {
+    member = directors.find(m => m.id === 'somnath-guha') || directors[0] || null;
+  }
 
   if (!member) {
-    container.innerHTML = '<div style="text-align: center; padding: 3rem;"><p>Profile not found.</p><a href="team.html" class="btn-primary">Return to Team</a></div>';
+    container.innerHTML = '<div style="text-align: center; padding: 3rem;"><p>No executive profiles available.</p><a href="team.html" class="btn-primary">Return to Team</a></div>';
     return;
   }
 

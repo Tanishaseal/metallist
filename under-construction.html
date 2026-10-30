@@ -3,40 +3,171 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Under Construction - Metalist</title>
+  <title>Under Construction | Metalist Consultants</title>
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    body {
+    * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+    body {
       font-family: "Inter", sans-serif;
-      background-color: #0F172A;
+      background: radial-gradient(circle at 50% 20%, #1e293b 0%, #0f172a 100%);
       color: #FFFFFF;
+      min-height: 100vh;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      height: 100vh;
+      padding: 2rem 1.5rem;
       text-align: center;
     }
-    .container {
-      max-width: 600px;
-      padding: 2rem;
+    .construction-card {
+      max-width: 620px;
+      width: 100%;
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 3rem 2.5rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(8px);
+    }
+    .brand-logo-img {
+      max-width: 220px;
+      height: auto;
+      margin-bottom: 2rem;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(229, 46, 45, 0.15);
+      color: #E52E2D;
+      border: 1px solid rgba(229, 46, 45, 0.3);
+      padding: 0.35rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 1.25rem;
     }
     h1 {
-      font-size: 3rem;
+      font-family: "Outfit", sans-serif;
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      font-weight: 800;
+      color: #FFFFFF;
       margin-bottom: 1rem;
-      color: #10B981;
+      line-height: 1.2;
     }
     p {
-      font-size: 1.2rem;
+      font-size: 1.05rem;
       color: #94A3B8;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+    .btn-refresh {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background-color: #E52E2D;
+      color: #FFFFFF;
+      padding: 0.75rem 1.75rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+    .btn-refresh:hover {
+      background-color: #c82322;
+      transform: translateY(-2px);
+    }
+    .contact-info {
+      margin-top: 2.5rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.9rem;
+      color: #64748B;
       line-height: 1.6;
+    }
+    .contact-info a {
+      color: #94A3B8;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .contact-info a:hover {
+      color: #FFFFFF;
+    }
+    .checking-indicator {
+      display: none;
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: #10B981;
     }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="construction-card">
+    <img src="assets/img/logo_white.png" alt="Metalist Consultants" class="brand-logo-img">
+    <div class="badge">Scheduled System Maintenance</div>
     <h1>We are busy upgrading!</h1>
-    <p>Our website is currently under construction and receiving some exciting updates. Please check back soon.</p>
+    <p>Our website is currently receiving some performance optimizations and exciting updates. Normal services will resume shortly.</p>
+    
+    <button class="btn-refresh" id="refreshBtn" onclick="checkStatusManual()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+      Check Status / Refresh
+    </button>
+    <div class="checking-indicator" id="checkingText">Checking status...</div>
+
+    <div class="contact-info">
+      <div>Need immediate industrial consulting assistance?</div>
+      <div>Email: <a href="mailto:contact@metalist.co.in">contact@metalist.co.in</a> &bull; Phone: +91-33-48111803 / 793</div>
+    </div>
   </div>
+
+  <script src="js/env-config.js"></script>
+  <script>
+    function checkWebsiteStatus() {
+      // 1. Try local config first
+      if (window.ENV_CONFIG && window.ENV_CONFIG.IS_WEBSITE_ACTIVE === true) {
+        window.location.replace('index.html');
+        return;
+      }
+
+      // 2. Try API config
+      fetch('/api/config')
+        .then(res => res.json())
+        .then(data => {
+          if (data && data.IS_WEBSITE_ACTIVE !== false) {
+            window.location.replace('index.html');
+          }
+        })
+        .catch(() => {});
+    }
+
+    function checkStatusManual() {
+      const btn = document.getElementById('refreshBtn');
+      const text = document.getElementById('checkingText');
+      if (btn) btn.disabled = true;
+      if (text) text.style.display = 'block';
+
+      checkWebsiteStatus();
+
+      setTimeout(() => {
+        if (btn) btn.disabled = false;
+        if (text) text.style.display = 'none';
+      }, 1200);
+    }
+
+    // Auto-poll status every 20 seconds
+    setInterval(checkWebsiteStatus, 20000);
+  </script>
 </body>
 </html>

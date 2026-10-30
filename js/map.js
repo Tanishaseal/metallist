@@ -15,33 +15,47 @@ function initProjectMap() {
 
   const projects = window.METALLIST_DATA.projects;
 
-  // Define bounding box for India
-  const indiaBounds = L.latLngBounds(
-    L.latLng(6.0, 68.0), // SouthWest
-    L.latLng(37.0, 97.5) // NorthEast
-  );
+  let map = null;
+  const hasLeaflet = typeof L !== 'undefined';
 
-  // Determine optimal initial zoom for mobile vs desktop
-  const isMobile = window.innerWidth <= 768;
-  const initialZoom = isMobile ? 4 : 5;
+  if (hasLeaflet) {
+    try {
+      // Define bounding box for India
+      const indiaBounds = L.latLngBounds(
+        L.latLng(6.0, 68.0), // SouthWest
+        L.latLng(37.0, 97.5) // NorthEast
+      );
 
-  // Initialize Leaflet Map (Centered on India and locked)
-  const map = L.map('leafletMap', {
-    zoomControl: true,
-    scrollWheelZoom: true,
-    maxBounds: indiaBounds,
-    maxBoundsViscosity: 1.0, // Hard bounce on edges
-    minZoom: 3.5 // Prevent zooming out to see the whole world, but allow enough for mobile
-  }).setView([22.5, 78.9], initialZoom);
-  
-  // Ensure the bounds fit the container on load, especially for mobile
-  map.fitBounds(indiaBounds);
+      const isMobile = window.innerWidth <= 768;
+      const initialZoom = isMobile ? 4 : 5;
 
-  // Completely free and verified Esri Light Gray basemap (No API key required, no watermarks)
-  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
-    attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
-    maxZoom: 16
-  }).addTo(map);
+      // Initialize Leaflet Map (Centered on India and locked)
+      map = L.map('leafletMap', {
+        zoomControl: true,
+        scrollWheelZoom: true,
+        maxBounds: indiaBounds,
+        maxBoundsViscosity: 1.0, // Hard bounce on edges
+        minZoom: 3.5
+      }).setView([22.5, 78.9], initialZoom);
+      
+      map.fitBounds(indiaBounds);
+
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
+        maxZoom: 16
+      }).addTo(map);
+    } catch (e) {
+      console.warn('Leaflet map initialization warning:', e);
+      map = null;
+    }
+  } else {
+    mapContainer.innerHTML = `
+      <div style="height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; color: #64748b; padding: 2rem; flex-direction: column;">
+        <h4 style="font-size: 1.25rem; font-weight: 700; color: #1e293b; margin-bottom: 0.5rem;">Interactive Map View</h4>
+        <p style="max-width: 320px; font-size: 0.9rem; line-height: 1.5;">Map tiles unavailable. Please browse all project locations and engineering scopes in the directory list.</p>
+      </div>
+    `;
+  }
 
   // Group projects by state
   const statesGroup = {};
@@ -58,7 +72,21 @@ function initProjectMap() {
   const urlParams = new URLSearchParams(window.location.search);
   const urlProjectId = urlParams.get('id');
   if (urlProjectId) {
-    const proj = projects.find(p => p.id === urlProjectId);
+    const rawId = urlProjectId.trim();
+    // Support aliases for canonical SEO/user links
+    const projectAliases = {
+      'rinl-vizag': '17_1',
+      'hzl-cadmium': '16_2',
+      'tata-steel-ludhiana': '18_1'
+    };
+    const targetId = projectAliases[rawId.toLowerCase()] || rawId;
+
+    const proj = projects.find(p => 
+      p.id === targetId || 
+      p.id.toLowerCase() === targetId.toLowerCase() ||
+      p.client.toLowerCase().includes(rawId.toLowerCase())
+    );
+
     if (proj) {
       activeProjectId = proj.id;
       activeState = proj.state;
@@ -90,25 +118,27 @@ function initProjectMap() {
     iconAnchor: [11, 11]
   });
 
-  // Create markers
-  projects.forEach(proj => {
-    const marker = L.marker([proj.lat, proj.lng], {
-      icon: proj.isLive ? activeIcon : inactiveIcon,
-      title: proj.client
-    }).addTo(map);
-    
-    // Add tooltip with city name
-    marker.bindTooltip(`<b>${proj.city}</b><br>${proj.client}`, {
-      direction: 'top',
-      offset: [0, -10]
+  // Create markers if map is available
+  if (map && hasLeaflet) {
+    projects.forEach(proj => {
+      const marker = L.marker([proj.lat, proj.lng], {
+        icon: proj.isLive ? activeIcon : inactiveIcon,
+        title: proj.client
+      }).addTo(map);
+      
+      // Add tooltip with city name
+      marker.bindTooltip(`<b>${proj.city}</b><br>${proj.client}`, {
+        direction: 'top',
+        offset: [0, -10]
+      });
+      
+      marker.on('click', () => {
+        setActive(proj.state, proj.id);
+      });
+      
+      projectMarkers[proj.id] = marker;
     });
-    
-    marker.on('click', () => {
-      setActive(proj.state, proj.id);
-    });
-    
-    projectMarkers[proj.id] = marker;
-  });
+  }
 
   function renderList() {
     locationsList.innerHTML = '';
@@ -266,6 +296,8 @@ function initProjectMap() {
   }
 
   function updateMapBounds() {
+    if (!map || typeof L === 'undefined') return;
+
     let projsToShow = [];
     if (activeProjectId) {
       projsToShow = projects.filter(p => p.id === activeProjectId);

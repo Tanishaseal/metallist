@@ -178,15 +178,93 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const container = document.getElementById('faq-container');
-      const faqs = METALLIST_DATA.faqs;
+      if (!container) return;
 
+      const faqs = (window.METALLIST_DATA && window.METALLIST_DATA.faqs) ? window.METALLIST_DATA.faqs : [];
+
+      if (faqs.length === 0) {
+        container.innerHTML = '<p style="text-align: center; color: var(--color-text-muted);">No FAQs currently available.</p>';
+        return;
+      }
+
+      container.innerHTML = '';
       faqs.forEach((faq, i) => {
-        const div = document.createElement('div');
-        div.innerHTML = `
-          <h3 style="font-size: 1.25rem; font-family: var(--font-heading); color: var(--color-primary); margin-bottom: 0.75rem;">${i + 1}. ${faq.q}</h3>
-          <p style="font-size: 1rem; color: var(--color-text-main); line-height: 1.7; padding-left: 1.5rem; border-left: 3px solid var(--color-border);">${faq.a}</p>
+        const item = document.createElement('div');
+        item.className = 'faq-accordion-item';
+        item.style.border = '1px solid #E2E8F0';
+        item.style.borderRadius = '12px';
+        item.style.overflow = 'hidden';
+        item.style.boxShadow = '0 2px 8px rgba(0,0,0,0.03)';
+        item.style.transition = 'border-color 0.2s ease, box-shadow 0.2s ease';
+
+        const header = document.createElement('button');
+        header.className = 'faq-question-btn';
+        header.setAttribute('aria-expanded', 'false');
+        header.setAttribute('aria-controls', `faq-answer-${i}`);
+        header.style.width = '100%';
+        header.style.textAlign = 'left';
+        header.style.background = '#FFFFFF';
+        header.style.border = 'none';
+        header.style.padding = '1.25rem 1.5rem';
+        header.style.display = 'flex';
+        header.style.justifyContent = 'space-between';
+        header.style.alignItems = 'center';
+        header.style.cursor = 'pointer';
+        header.style.fontFamily = 'var(--font-heading)';
+        header.style.fontSize = '1.15rem';
+        header.style.fontWeight = '700';
+        header.style.color = 'var(--color-text-main)';
+        header.style.gap = '1rem';
+
+        header.innerHTML = `
+          <span>${i + 1}. ${faq.q}</span>
+          <span class="faq-icon" style="font-size: 1.4rem; font-weight: 400; color: var(--color-primary); transition: transform 0.25s ease; flex-shrink: 0;">+</span>
         `;
-        container.appendChild(div);
+
+        const body = document.createElement('div');
+        body.id = `faq-answer-${i}`;
+        body.className = 'faq-answer-body';
+        body.style.display = 'none';
+        body.style.padding = '0 1.5rem 1.25rem 1.5rem';
+        body.style.background = '#FFFFFF';
+        body.style.color = 'var(--color-text-main)';
+        body.style.fontSize = '0.98rem';
+        body.style.lineHeight = '1.7';
+        body.innerHTML = `<div style="padding-top: 0.75rem; border-top: 1px solid #F1F5F9;">${faq.a}</div>`;
+
+        // Toggle interaction
+        const toggleAccordion = () => {
+          const isExpanded = header.getAttribute('aria-expanded') === 'true';
+          const icon = header.querySelector('.faq-icon');
+          if (isExpanded) {
+            header.setAttribute('aria-expanded', 'false');
+            body.style.display = 'none';
+            if (icon) {
+              icon.textContent = '+';
+              icon.style.transform = 'rotate(0deg)';
+            }
+            item.style.borderColor = '#E2E8F0';
+          } else {
+            header.setAttribute('aria-expanded', 'true');
+            body.style.display = 'block';
+            if (icon) {
+              icon.textContent = '−';
+              icon.style.transform = 'rotate(180deg)';
+            }
+            item.style.borderColor = 'var(--color-primary)';
+          }
+        };
+
+        header.addEventListener('click', toggleAccordion);
+
+        // Open the first two items by default for great initial UX
+        if (i < 2) {
+          toggleAccordion();
+        }
+
+        item.appendChild(header);
+        item.appendChild(body);
+        container.appendChild(item);
       });
     });
   </script>

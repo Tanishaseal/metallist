@@ -40,7 +40,7 @@ const METALLIST_DATA = {
       title: "Breakthrough Automotive Steel Grades in Collaboration with IIT Kharagpur",
       description: "Delivering end-to-end wire rod metallurgical process development for RINL Vizag from steelmaking to commercial market trials.",
       image: "assets/img/hero_smart_plant.jpg",
-      link: "projects.html?id=rinl-vizag"
+      link: "projects.html?id=17_1"
     },
     {
       id: 3,
@@ -48,7 +48,7 @@ const METALLIST_DATA = {
       title: "Tata Steel Ludhiana: PMC Milestone for 0.8 MTPA EAF Based Green Steel Plant",
       description: "Executing project management consultancy for high-efficiency electric arc furnace and bar mill for TMT.",
       image: "assets/img/hero_blast_furnace.jpg",
-      link: "projects.html"
+      link: "projects.html?id=18_1"
     },
     {
       id: 4,
@@ -56,7 +56,7 @@ const METALLIST_DATA = {
       title: "Advanced Cadmium & Magnesium By-Product Recovery at Hindustan Zinc",
       description: "Detailed engineering and waste valorization driving sustainable circular metallurgy at Dariba & Chanderiya units.",
       image: "assets/img/hero_smart_plant.jpg",
-      link: "projects.html?id=hzl-cadmium"
+      link: "projects.html?id=16_2"
     },
     {
       id: 5,
