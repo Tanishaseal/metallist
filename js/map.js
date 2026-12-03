@@ -104,19 +104,19 @@ function initProjectMap() {
   const projectMarkers = {};
 
   // Custom Icons for Metalist (Live vs Inactive)
-  const activeIcon = L.divIcon({
+  const activeIcon = hasLeaflet ? L.divIcon({
     className: 'custom-leaflet-icon',
     html: `<div style="position: relative; background-color: #10B981; width: 16px; height: 16px; border-radius: 50%; border: 3px solid #FFF; box-shadow: 0 2px 5px rgba(0,0,0,0.4);"><div class="pulsing-live-ring"></div></div>`,
     iconSize: [22, 22],
     iconAnchor: [11, 11]
-  });
+  }) : null;
 
-  const inactiveIcon = L.divIcon({
+  const inactiveIcon = hasLeaflet ? L.divIcon({
     className: 'custom-leaflet-icon',
     html: `<div style="background-color: #6B7280; width: 16px; height: 16px; border-radius: 50%; border: 3px solid #FFF; box-shadow: 0 2px 5px rgba(0,0,0,0.4);"></div>`,
     iconSize: [22, 22],
     iconAnchor: [11, 11]
-  });
+  }) : null;
 
   // Create markers if map is available
   if (map && hasLeaflet) {
@@ -153,6 +153,9 @@ function initProjectMap() {
       
       const stateHeader = document.createElement('div');
       stateHeader.className = `map-state-header ${state === activeState && !activeProjectId ? 'active' : ''}`;
+      stateHeader.tabIndex = 0;
+      stateHeader.setAttribute('role', 'button');
+      stateHeader.addEventListener('keydown', activateWithKeyboard);
       stateHeader.style.padding = '0.5rem 1rem';
       stateHeader.style.cursor = 'pointer';
       stateHeader.style.fontWeight = 'bold';
@@ -175,6 +178,9 @@ function initProjectMap() {
       statesGroup[state].forEach(proj => {
         const clientItem = document.createElement('div');
         clientItem.className = `map-client-item ${proj.id === activeProjectId ? 'active' : ''}`;
+        clientItem.tabIndex = 0;
+        clientItem.setAttribute('role', 'button');
+        clientItem.addEventListener('keydown', activateWithKeyboard);
         clientItem.style.padding = '0.4rem 1rem';
         clientItem.style.cursor = 'pointer';
         clientItem.style.fontSize = '0.9rem';
@@ -328,10 +334,13 @@ function initProjectMap() {
   }
 
   function setActive(state, projectId) {
+    const focused = document.activeElement;
+    const restoreFocus = locationsList.contains(focused);
     activeState = state;
     activeProjectId = projectId;
     
     renderList();
+    if (restoreFocus) locationsList.querySelector('.map-client-item.active, .map-state-header.active')?.focus({ preventScroll: true });
     renderDetails();
     updateMapBounds();
 
@@ -348,6 +357,13 @@ function initProjectMap() {
       setTimeout(() => {
         detailsPanel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       }, 120);
+    }
+  }
+
+  function activateWithKeyboard(event) {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      event.currentTarget.click();
     }
   }
 

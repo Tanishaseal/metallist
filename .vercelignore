@@ -1,0 +1,13 @@
+scratch/
+tests/
+__pycache__/
+*.py
+*.docx
+*.xlsx
+*.pdf
+*.csv
+*.txt
+rollback_temp.html
+temp_data.js
+extracted_slides/
+directors/

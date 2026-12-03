@@ -2,50 +2,8 @@
 <html lang="en">
 
 <head>
-  <!-- Environment Config -->
   <script src="js/env-config.js"></script>
-  <script>
-    (function() {
-      const checkAndRedirect = (isActive) => {
-        if (isActive === false && !window.location.pathname.includes('under-construction')) {
-          window.location.replace('under-construction.html');
-        }
-      };
-
-      // Check local config immediately to avoid flash of content
-      if (window.ENV_CONFIG && window.ENV_CONFIG.IS_WEBSITE_ACTIVE === false) {
-         checkAndRedirect(false);
-         return;
-      }
-
-      // If running locally, avoid network fetch to prevent 404 console errors and latency
-      const isLocal = window.location.protocol === 'file:' || 
-                      window.location.hostname === 'localhost' || 
-                      window.location.hostname === '127.0.0.1' ||
-                      window.location.hostname === '::1' ||
-                      window.location.hostname === '[::1]' ||
-                      window.location.port !== '';
-      if (isLocal) return;
-
-      // On Vercel, fetch with a fast abort timeout
-      try {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 1200);
-
-        fetch('/api/config', { signal: controller.signal })
-          .then(res => res.json())
-          .then(data => {
-            clearTimeout(timeoutId);
-            checkAndRedirect(data.IS_WEBSITE_ACTIVE);
-          })
-          .catch(err => {
-            if (window.ENV_CONFIG) {
-              checkAndRedirect(window.ENV_CONFIG.IS_WEBSITE_ACTIVE);
-            }
-          });
-      } catch (e) {}
-    })();
-  </script>
+  <script src="js/site-status.js"></script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -59,7 +17,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=10">
+  <link rel="stylesheet" href="css/style.css?v=11">
   <link rel="stylesheet" href="css/carousel.css">
 </head>
 
@@ -485,7 +443,7 @@
                   <div class="lp-card" onclick="window.location.href='projects.html?id=16_8'">
                     <div class="lp-card-content">
                       <div class="lp-card-logo">
-                        <img loading="eager" decoding="async" src="assets/img/clients/suryadev.png" alt="Suryadev Alloys and Power">
+                        <img loading="eager" src="assets/img/clients/suryadev.png" alt="Suryadev Alloys and Power">
                       </div>
                     </div>
                   </div>
@@ -493,7 +451,7 @@
                   <div class="lp-card" onclick="window.location.href='projects.html?id=18_4'">
                     <div class="lp-card-content">
                       <div class="lp-card-logo">
-                        <img loading="eager" decoding="async" src="assets/img/clients/shyam_steel.png" alt="Shyam Steel">
+                        <img loading="lazy" src="assets/img/clients/shyam_steel.png" alt="Shyam Steel">
                       </div>
                     </div>
                   </div>
@@ -501,7 +459,7 @@
                   <div class="lp-card" onclick="window.location.href='projects.html?id=add_4'">
                     <div class="lp-card-content">
                       <div class="lp-card-logo">
-                        <img loading="eager" decoding="async" src="assets/img/clients/lalbaba.png" alt="Lal Baba Engineering">
+                        <img loading="lazy" src="assets/img/clients/lalbaba.png" alt="Lal Baba Engineering">
                       </div>
                     </div>
                   </div>
@@ -509,7 +467,7 @@
                   <div class="lp-card" onclick="window.location.href='projects.html?id=18_6'">
                     <div class="lp-card-content">
                       <div class="lp-card-logo">
-                        <img loading="eager" decoding="async" src="assets/img/clients/tata_steel.png" alt="Tata Steel">
+                        <img loading="lazy" src="assets/img/clients/tata_steel.png" alt="Tata Steel">
                       </div>
                     </div>
                   </div>
@@ -517,7 +475,7 @@
                   <div class="lp-card" onclick="window.location.href='projects.html?id=16_7'">
                     <div class="lp-card-content">
                       <div class="lp-card-logo">
-                        <img loading="eager" decoding="async" src="assets/img/clients/facor.png" alt="Facor">
+                        <img loading="lazy" src="assets/img/clients/facor.png" alt="Facor">
                       </div>
                     </div>
                   </div>
@@ -525,7 +483,7 @@
                   <div class="lp-card" onclick="window.location.href='projects.html?id=18_5'">
                     <div class="lp-card-content">
                       <div class="lp-card-logo">
-                        <img loading="eager" decoding="async" src="assets/img/clients/rungta_group.png" alt="Rungta Mines">
+                        <img loading="lazy" src="assets/img/clients/rungta_group.png" alt="Rungta Mines">
                       </div>
                     </div>
                   </div>
@@ -533,7 +491,7 @@
                   <div class="lp-card" onclick="window.location.href='projects.html?id=16_6'">
                     <div class="lp-card-content">
                       <div class="lp-card-logo">
-                        <img loading="eager" decoding="async" src="assets/img/clients/aditya_birla.png" alt="Aditya Birla Group">
+                        <img loading="lazy" src="assets/img/clients/aditya_birla.png" alt="Aditya Birla Group">
                       </div>
                     </div>
                   </div>
@@ -541,7 +499,7 @@
                   <div class="lp-card" onclick="window.location.href='projects.html?id=add_5'">
                     <div class="lp-card-content">
                       <div class="lp-card-logo">
-                        <img loading="eager" decoding="async" src="assets/img/clients/magotteaux.png" alt="Magotteaux">
+                        <img loading="lazy" src="assets/img/clients/magotteaux.png" alt="Magotteaux">
                       </div>
                     </div>
                   </div>
@@ -549,7 +507,7 @@
                   <div class="lp-card" onclick="window.location.href='projects.html?id=add_9'">
                     <div class="lp-card-content">
                       <div class="lp-card-logo">
-                        <img loading="eager" decoding="async" src="assets/img/clients/adani.png" alt="Adani">
+                        <img loading="lazy" src="assets/img/clients/adani.png" alt="Adani">
                       </div>
                     </div>
                   </div>
@@ -703,176 +661,9 @@
 
   <!-- Core Scripts -->
   <script src="js/data.js"></script>
-  <script src="js/main.js?v=10"></script>
+  <script src="js/main.js?v=11"></script>
   <script src="js/carousel.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      const carousel = document.getElementById('lpCarousel');
-      if (carousel) {
-        const cards = Array.from(carousel.querySelectorAll('.lp-card'));
-        const paginationContainer = document.querySelector('.lp-pagination');
-        const prevBtn = document.getElementById('lpPrevBtn');
-        const nextBtn = document.getElementById('lpNextBtn');
-        const wrapper = carousel.closest('.lp-carousel-wrapper');
-        const totalSlides = cards.length;
-        if (totalSlides === 0) return;
-
-        // Ensure dots match cards exactly
-        if (paginationContainer) {
-          paginationContainer.innerHTML = '';
-          for (let i = 0; i < totalSlides; i++) {
-            const dot = document.createElement('div');
-            dot.className = 'lp-dot' + (i === 0 ? ' active' : '');
-            dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
-            dot.addEventListener('click', () => {
-              goToSlide(i);
-              startAutoPlay();
-            });
-            paginationContainer.appendChild(dot);
-          }
-        }
-        const dots = paginationContainer ? Array.from(paginationContainer.querySelectorAll('.lp-dot')) : [];
-
-        let currentIndex = 0;
-        let timer = null;
-        let isTransitioning = false;
-
-        function updateSlidePosition(index, animated = true) {
-          if (animated) {
-            carousel.classList.add('is-transitioning');
-            carousel.classList.remove('is-dragging');
-          } else {
-            carousel.classList.remove('is-transitioning');
-          }
-          carousel.style.transform = `translate3d(-${index * 100}%, 0, 0)`;
-
-          cards.forEach((c, i) => c.classList.toggle('active', i === index));
-          dots.forEach((d, i) => d.classList.toggle('active', i === index));
-        }
-
-        function goToSlide(index) {
-          if (isTransitioning) return;
-          isTransitioning = true;
-          currentIndex = (index + totalSlides) % totalSlides;
-          updateSlidePosition(currentIndex, true);
-          setTimeout(() => { isTransitioning = false; }, 420);
-        }
-
-        function nextSlide() {
-          goToSlide(currentIndex + 1);
-        }
-
-        function prevSlide() {
-          goToSlide(currentIndex - 1);
-        }
-
-        function startAutoPlay() {
-          stopAutoPlay();
-          timer = setInterval(nextSlide, 3500);
-        }
-
-        function stopAutoPlay() {
-          if (timer) clearInterval(timer);
-        }
-
-        if (prevBtn) {
-          prevBtn.addEventListener('click', (e) => {
-            e.preventDefault();
-            prevSlide();
-            startAutoPlay();
-          });
-        }
-
-        if (nextBtn) {
-          nextBtn.addEventListener('click', (e) => {
-            e.preventDefault();
-            nextSlide();
-            startAutoPlay();
-          });
-        }
-
-        if (wrapper) {
-          wrapper.addEventListener('mouseenter', stopAutoPlay);
-          wrapper.addEventListener('mouseleave', startAutoPlay);
-        }
-
-        // Fluid touch drag tracking
-        let startX = 0;
-        let startY = 0;
-        let currentDragX = 0;
-        let isDragging = false;
-        let isHorizontalSwipe = null;
-        let hasMoved = false;
-
-        carousel.addEventListener('touchstart', (e) => {
-          if (e.touches.length !== 1) return;
-          startX = e.touches[0].clientX;
-          startY = e.touches[0].clientY;
-          currentDragX = 0;
-          isDragging = true;
-          isHorizontalSwipe = null;
-          hasMoved = false;
-          stopAutoPlay();
-        }, { passive: true });
-
-        carousel.addEventListener('touchmove', (e) => {
-          if (!isDragging || e.touches.length !== 1) return;
-          const deltaX = e.touches[0].clientX - startX;
-          const deltaY = e.touches[0].clientY - startY;
-
-          // Determine swipe axis on initial movement
-          if (isHorizontalSwipe === null) {
-            if (Math.abs(deltaX) > 8 || Math.abs(deltaY) > 8) {
-              isHorizontalSwipe = Math.abs(deltaX) > Math.abs(deltaY);
-            }
-          }
-
-          if (isHorizontalSwipe) {
-            if (e.cancelable) e.preventDefault();
-            hasMoved = true;
-            currentDragX = deltaX;
-            carousel.classList.remove('is-transitioning');
-            carousel.classList.add('is-dragging');
-            const wrapperWidth = wrapper ? wrapper.offsetWidth : carousel.offsetWidth;
-            const dragPercent = (deltaX / wrapperWidth) * 100;
-            carousel.style.transform = `translate3d(calc(-${currentIndex * 100}% + ${dragPercent}%), 0, 0)`;
-          }
-        }, { passive: false });
-
-        carousel.addEventListener('touchend', (e) => {
-          if (!isDragging) return;
-          isDragging = false;
-          carousel.classList.remove('is-dragging');
-
-          if (isHorizontalSwipe && hasMoved) {
-            const wrapperWidth = wrapper ? wrapper.offsetWidth : carousel.offsetWidth;
-            const threshold = Math.min(60, wrapperWidth * 0.18);
-            if (currentDragX < -threshold) {
-              nextSlide();
-            } else if (currentDragX > threshold) {
-              prevSlide();
-            } else {
-              updateSlidePosition(currentIndex, true);
-            }
-          }
-
-          startAutoPlay();
-        }, { passive: true });
-
-        cards.forEach(card => {
-          card.addEventListener('click', (e) => {
-            if (hasMoved) {
-              e.preventDefault();
-              e.stopImmediatePropagation();
-            }
-          }, true);
-        });
-
-        updateSlidePosition(0, false);
-        startAutoPlay();
-      }
-    });
-  </script>
+  <script src="js/live-projects.js"></script>
 </body>
 
 </html>

@@ -50,6 +50,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   let savedScrollY = 0;
+  let previousFocus = null;
+  const modalBox = document.getElementById('teamModal');
+  modalBox.setAttribute('role', 'dialog');
+  modalBox.setAttribute('aria-modal', 'true');
+  modalBox.setAttribute('aria-labelledby', 'teamModalTitle');
+  modalOverlay.inert = true;
 
   function lockBodyScroll() {
     savedScrollY = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
@@ -76,6 +82,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function openModal(director) {
+    previousFocus = document.activeElement;
     const cv = extendedCVs[director.id];
     
     // Fallback to data.js if not present in extended CVs
@@ -87,7 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="modal-header">
         <img src="${director.image}" alt="${director.name}">
         <div>
-          <h3 class="modal-title">${director.name}</h3>
+          <h3 class="modal-title" id="teamModalTitle">${director.name}</h3>
           <div class="modal-role">${director.role} &mdash; ${director.designationBadge}</div>
         </div>
       </div>
@@ -119,12 +126,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (modalBox) modalBox.scrollTop = 0;
 
     modalOverlay.classList.add('active');
+    modalOverlay.inert = false;
     lockBodyScroll();
+    modalClose.focus();
   }
 
   function closeModal() {
     modalOverlay.classList.remove('active');
+    modalOverlay.inert = true;
     unlockBodyScroll();
+    previousFocus?.focus({ preventScroll: true });
   }
 
   modalClose.addEventListener('click', closeModal);
@@ -140,6 +151,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { passive: false });
 
   document.addEventListener('keydown', (e) => {
+    if (e.key === 'Tab' && modalOverlay.classList.contains('active')) {
+      const controls = [...modalBox.querySelectorAll('button, a[href], [tabindex="0"]')];
+      const first = controls[0], last = controls[controls.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
     if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
       closeModal();
     }

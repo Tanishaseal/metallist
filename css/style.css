@@ -203,9 +203,9 @@ button {
 
 .site-header.scrolled,
 .site-header.header-light {
-  background: #ffffff;
-  border-bottom: 1px solid #E2E8F0;
-  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  background: #ffffff !important;
+  border-bottom: 1px solid #E2E8F0 !important;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08) !important;
 }
 
 .site-header.drawer-open {
@@ -428,92 +428,37 @@ button {
   height: 100px;
   object-fit: contain;
   display: block;
-  /* Ultra-luminous golden brilliance - dazzling, bright, prestigious and attractive */
-  filter: brightness(1.28) contrast(1.14) saturate(1.25)
-          drop-shadow(0 0 10px rgba(255, 255, 200, 0.95))
-          drop-shadow(0 0 22px rgba(255, 215, 0, 0.95))
-          drop-shadow(0 0 42px rgba(245, 158, 11, 0.85))
-          drop-shadow(0 0 65px rgba(251, 191, 36, 0.55))
-          drop-shadow(0 4px 14px rgba(0, 0, 0, 0.45));
-  animation: emblemRiseAndDescend 10.5s cubic-bezier(0.33, 1, 0.68, 1) infinite;
-  transform-origin: center bottom;
-  will-change: transform, opacity, filter;
+  opacity: 1 !important;
+  /* Crisp, luminous golden shine with lightweight GPU-friendly drop-shadow */
+  filter: brightness(1.22) contrast(1.1) saturate(1.2)
+          drop-shadow(0 2px 8px rgba(245, 158, 11, 0.45));
+  animation: emblemGentleFloat 5.5s ease-in-out infinite;
+  transform-origin: center center;
+  will-change: transform;
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
   transform: translate3d(0, 0, 0);
   -webkit-transform: translate3d(0, 0, 0);
-  transition: transform 0.4s ease, filter 0.4s ease;
+  transition: transform 0.3s ease, filter 0.3s ease;
   user-select: none;
   -webkit-user-drag: none;
 }
 
 .header-15years-wrapper:hover .header-15years-img {
-  animation-play-state: paused;
-  transform: translate3d(0, 0, 0) scale(1.1) !important;
-  filter: brightness(1.38) contrast(1.2) saturate(1.35)
-          drop-shadow(0 0 16px rgba(255, 255, 230, 1))
-          drop-shadow(0 0 32px rgba(255, 215, 0, 1))
-          drop-shadow(0 0 58px rgba(245, 158, 11, 1))
-          drop-shadow(0 0 85px rgba(251, 191, 36, 0.8))
-          drop-shadow(0 6px 18px rgba(0, 0, 0, 0.55)) !important;
+  transform: translate3d(0, 0, 0) scale(1.08) !important;
+  filter: brightness(1.3) contrast(1.15) saturate(1.25)
+          drop-shadow(0 4px 14px rgba(245, 158, 11, 0.65)) !important;
 }
 
-/* Keyframes: Slow & ultra-smooth rise (~1.5s), stays 6.0s with bright golden breathing, slow & gentle descent (~1.5s), rests (~1.5s) */
-@keyframes emblemRiseAndDescend {
-  0% {
-    transform: translate3d(0, 44px, 0) scale(0.88);
-    opacity: 0;
-    filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.4)) drop-shadow(0 0 12px rgba(245, 158, 11, 0.3));
-    pointer-events: none;
-  }
-  14.3% {
-    /* ~1.5s: Smooth, slow ascent gently settles into place */
+/* Keyframes: Ultra-smooth, non-disappearing, gentle floating golden breath (always 100% visible) */
+@keyframes emblemGentleFloat {
+  0%, 100% {
     transform: translate3d(0, 0, 0) scale(1);
     opacity: 1;
-    filter: brightness(1.28) contrast(1.14) saturate(1.25)
-            drop-shadow(0 0 10px rgba(255, 255, 200, 0.95))
-            drop-shadow(0 0 22px rgba(255, 215, 0, 0.95))
-            drop-shadow(0 0 42px rgba(245, 158, 11, 0.85))
-            drop-shadow(0 0 65px rgba(251, 191, 36, 0.55))
-            drop-shadow(0 4px 14px rgba(0, 0, 0, 0.45));
-    pointer-events: auto;
   }
-  42.9% {
-    /* ~4.5s: Midway during 6.0s stay - calm, smooth luminous golden breathing */
-    transform: translate3d(0, 0, 0) scale(1.04);
+  50% {
+    transform: translate3d(0, -3px, 0) scale(1.04);
     opacity: 1;
-    filter: brightness(1.36) contrast(1.18) saturate(1.3)
-            drop-shadow(0 0 14px rgba(255, 255, 220, 1))
-            drop-shadow(0 0 28px rgba(255, 215, 0, 1))
-            drop-shadow(0 0 52px rgba(245, 158, 11, 0.95))
-            drop-shadow(0 0 80px rgba(251, 191, 36, 0.7))
-            drop-shadow(0 6px 18px rgba(0, 0, 0, 0.5));
-    pointer-events: auto;
-  }
-  71.4% {
-    /* ~7.5s: Exactly 6.0 seconds stay completed (1.5s to 7.5s) */
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 1;
-    filter: brightness(1.28) contrast(1.14) saturate(1.25)
-            drop-shadow(0 0 10px rgba(255, 255, 200, 0.95))
-            drop-shadow(0 0 22px rgba(255, 215, 0, 0.95))
-            drop-shadow(0 0 42px rgba(245, 158, 11, 0.85))
-            drop-shadow(0 0 65px rgba(251, 191, 36, 0.55))
-            drop-shadow(0 4px 14px rgba(0, 0, 0, 0.45));
-    pointer-events: auto;
-  }
-  85.7% {
-    /* ~9.0s: Slow, graceful glide back down into hiding (~1.5s) */
-    transform: translate3d(0, 44px, 0) scale(0.88);
-    opacity: 0;
-    filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.4)) drop-shadow(0 0 12px rgba(245, 158, 11, 0.3));
-    pointer-events: none;
-  }
-  100% {
-    /* ~10.5s: Calm hidden rest before seamlessly looping */
-    transform: translate3d(0, 44px, 0) scale(0.88);
-    opacity: 0;
-    pointer-events: none;
   }
 }
 
@@ -1689,7 +1634,7 @@ button {
 }
 .lp-card.active {
   border-color: #2563EB;
-  animation: lp-blue-glow-blink 1.8s ease-in-out infinite;
+  box-shadow: 0 0 16px rgba(37, 99, 235, 0.35), 0 8px 20px rgba(0, 0, 0, 0.06);
 }
 .lp-card.active:hover {
   transform: translateY(-3px);
@@ -1970,4 +1915,34 @@ body {
     padding: 1.5rem !important;
     gap: 1.5rem !important;
   }
+}
+
+/* Clean graceful badge if an image ever encounters network hiccups */
+.logo-fallback-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--color-primary);
+  background: rgba(229, 46, 45, 0.08);
+  border: 1px solid rgba(229, 46, 45, 0.2);
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  text-align: center;
+  max-width: 90%;
+  word-break: break-word;
+}
+
+/* Allow footer text and form content to fit narrow screens. */
+.footer-grid > *, #contactForm, #fileDropText { min-width: 0; overflow-wrap: anywhere; }
+.footer-brand > div { white-space: normal !important; }
+.news-dot, .lp-dot { border: 0; padding: 0; }
+:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+@media (max-width: 768px) {
+  #contactForm input, #contactForm textarea { font-size: 1rem !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
 }

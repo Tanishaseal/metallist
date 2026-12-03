@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileNav();
   initHeroNewsTicker();
   initFastNavigation();
+  initImageErrorHandling();
 });
 
 /**
@@ -18,33 +19,36 @@ function initHeader() {
   if (!header) return;
 
   let lastScrollY = window.scrollY;
-  const delta = 20; // 20px threshold avoids micro-jitter on touch screens
+  const delta = 15;
   let ticking = false;
 
   const updateHeader = () => {
     const currentScrollY = window.scrollY;
     
-    // Add scrolled class for background change
-    if (currentScrollY > 40) {
+    // Smooth solid background on scroll
+    if (currentScrollY > 15) {
       header.classList.add('scrolled');
     } else {
       header.classList.remove('scrolled');
     }
 
-    // Don't hide if drawer is open
+    // Don't hide if mobile drawer is open
     const isDrawerOpen = header.classList.contains('drawer-open');
 
-    // Hide header on scroll down, show on scroll up with hysteresis
-    if (Math.abs(currentScrollY - lastScrollY) > delta) {
-      if (currentScrollY > lastScrollY && currentScrollY > 120 && !isDrawerOpen) {
+    // Smooth auto-hide only on sustained downward scroll past the hero (> 250px)
+    if (currentScrollY > 250 && !isDrawerOpen) {
+      if (currentScrollY - lastScrollY > delta) {
         // Scrolling down
         header.classList.add('header-hidden');
-      } else if (currentScrollY < lastScrollY || currentScrollY <= 40 || isDrawerOpen) {
-        // Scrolling up (or drawer is open, or near top)
+      } else if (lastScrollY - currentScrollY > delta) {
+        // Scrolling up
         header.classList.remove('header-hidden');
       }
-      lastScrollY = currentScrollY;
+    } else {
+      header.classList.remove('header-hidden');
     }
+
+    lastScrollY = currentScrollY;
     ticking = false;
   };
 
@@ -67,9 +71,15 @@ function initMobileNav() {
   const drawer = document.querySelector('.mobile-drawer');
   if (!toggleBtn || !drawer) return;
 
+  toggleBtn.setAttribute('aria-controls', drawer.id);
+  toggleBtn.setAttribute('aria-expanded', 'false');
+  drawer.inert = true;
+
   const closeDrawer = () => {
     const header = document.querySelector('.site-header');
     drawer.classList.remove('open');
+    drawer.inert = true;
+    toggleBtn.setAttribute('aria-expanded', 'false');
     toggleBtn.classList.remove('is-active');
     if (header) header.classList.remove('drawer-open');
     document.body.style.overflow = '';
@@ -82,6 +92,9 @@ function initMobileNav() {
       closeDrawer();
     } else {
       drawer.classList.add('open');
+      drawer.inert = false;
+      toggleBtn.setAttribute('aria-expanded', 'true');
+      toggleBtn.focus();
       toggleBtn.classList.add('is-active');
       if (header) header.classList.add('drawer-open');
       document.body.style.overflow = 'hidden';
@@ -97,7 +110,23 @@ function initMobileNav() {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && drawer.classList.contains('open')) {
       closeDrawer();
+      toggleBtn.focus();
     }
+    if (e.key === 'Tab' && drawer.classList.contains('open')) {
+      const links = [...drawer.querySelectorAll('a')];
+      const first = links[0];
+      const last = links[links.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault(); toggleBtn.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault(); toggleBtn.focus();
+      } else if (document.activeElement === toggleBtn) {
+        e.preventDefault(); (e.shiftKey ? last : first).focus();
+      }
+    }
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 1024 && drawer.classList.contains('open')) closeDrawer();
   });
 }
 
@@ -114,6 +143,7 @@ function initHeroNewsTicker() {
   if (newsItems.length === 0) {
     newsItems = window.METALLIST_DATA.projects.slice(0, 5);
   }
+  if (!newsItems.length) return;
   let currentIndex = 0;
   let timer = null;
   let isPaused = false;
@@ -152,7 +182,8 @@ function initHeroNewsTicker() {
   if (dotsContainer) {
     dotsContainer.innerHTML = '';
     newsItems.forEach((_, idx) => {
-      const dot = document.createElement('span');
+      const dot = document.createElement('button');
+      dot.type = 'button';
       dot.className = `news-dot ${idx === 0 ? 'active' : ''}`;
       dot.setAttribute('aria-label', `News slide ${idx + 1}`);
       dot.addEventListener('click', () => {
@@ -195,6 +226,7 @@ function initHeroNewsTicker() {
 
   function startTimer() {
     stopTimer();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     timer = setInterval(() => {
       if (!isPaused) {
         nextSlide();
@@ -213,6 +245,8 @@ function initHeroNewsTicker() {
   // Hover pauses ticker so reader can review news
   newsCard.addEventListener('mouseenter', () => { isPaused = true; });
   newsCard.addEventListener('mouseleave', () => { isPaused = false; });
+  newsCard.addEventListener('focusin', () => { isPaused = true; });
+  newsCard.addEventListener('focusout', (event) => { isPaused = newsCard.contains(event.relatedTarget); });
 
   if (nextBtn) {
     nextBtn.addEventListener('click', (e) => {
@@ -264,4 +298,35 @@ function initFastNavigation() {
 
   document.addEventListener('mouseover', handlePointer, { passive: true });
   document.addEventListener('touchstart', handlePointer, { passive: true });
+}
+
+
+/**
+ * Image Error Auto-Recovery & Graceful Fallback
+ * Prevents broken image icons across all devices by retrying once with cache-busting,
+ * and if unavailable, showing a clean company badge rather than a broken icon.
+ */
+function initImageErrorHandling() {
+  window.addEventListener('error', (e) => {
+    if (e.target && e.target.tagName === 'IMG' && !e.target.closest('.leaflet-container')) {
+      const img = e.target;
+      if (!img.dataset.retried) {
+        img.dataset.retried = '1';
+        setTimeout(() => {
+          const raw = img.src.split('?')[0];
+          img.src = raw + '?r=' + Date.now();
+        }, 300);
+      } else {
+        const alt = img.alt || 'Partner';
+        const parent = img.parentElement;
+        if (parent && !parent.querySelector('.logo-fallback-badge')) {
+          img.style.display = 'none';
+          const badge = document.createElement('div');
+          badge.className = 'logo-fallback-badge';
+          badge.textContent = alt;
+          parent.appendChild(badge);
+        }
+      }
+    }
+  }, true);
 }

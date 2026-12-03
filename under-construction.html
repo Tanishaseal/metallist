@@ -135,17 +135,19 @@
   <script src="js/env-config.js"></script>
   <script>
     function checkWebsiteStatus() {
-      // 1. Try local config first
-      if (window.ENV_CONFIG && window.ENV_CONFIG.IS_WEBSITE_ACTIVE === true) {
-        window.location.replace('index.html');
+      // Use the local fallback only in local previews. Production must consult
+      // the server so a stale active flag cannot cause a maintenance redirect loop.
+      const isLocal = location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+      if (isLocal) {
+        if (window.ENV_CONFIG?.IS_WEBSITE_ACTIVE === true) window.location.replace('index.html');
         return;
       }
 
       // 2. Try API config
-      fetch('/api/config')
-        .then(res => res.json())
+      fetch('/api/config', { cache: 'no-store' })
+        .then(res => { if (!res.ok) throw new Error('Status unavailable'); return res.json(); })
         .then(data => {
-          if (data && data.IS_WEBSITE_ACTIVE !== false) {
+          if (data && data.IS_WEBSITE_ACTIVE === true) {
             window.location.replace('index.html');
           }
         })

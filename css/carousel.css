@@ -77,7 +77,7 @@
 /* Team Card item */
 .team-card-item {
   flex: 0 0 calc((100% - 4rem) / 3);
-  min-width: 320px;
+  min-width: 0;
   height: 380px; /* Reduced height to make them smaller */
   position: relative;
   border-radius: var(--radius-md);
