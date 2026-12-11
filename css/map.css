@@ -649,8 +649,9 @@
   }
 
   .map-card-wrapper {
-    min-height: 320px;
-    height: 320px;
+    min-height: 400px;
+    height: clamp(400px, 54svh, 460px);
+    padding: 1rem;
   }
 }
 
