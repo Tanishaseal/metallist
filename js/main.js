@@ -40,15 +40,17 @@ function initHeader() {
       if (currentScrollY - lastScrollY > delta) {
         // Scrolling down
         header.classList.add('header-hidden');
+        lastScrollY = currentScrollY;
       } else if (lastScrollY - currentScrollY > delta) {
         // Scrolling up
         header.classList.remove('header-hidden');
+        lastScrollY = currentScrollY;
       }
     } else {
       header.classList.remove('header-hidden');
+      lastScrollY = currentScrollY;
     }
 
-    lastScrollY = currentScrollY;
     ticking = false;
   };
 

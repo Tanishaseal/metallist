@@ -94,6 +94,17 @@ const pages = ['index.html','home.html','about.html','services.html','projects.h
   await page.locator('.map-client-item').first().focus();await page.keyboard.press('Enter');
   assert.equal(await page.locator('.map-client-item.active').count(),1);
   await page.goto(base+'faq.html');
+  await page.evaluate(async () => {
+    const frame = () => new Promise(resolve => requestAnimationFrame(resolve));
+    window.scrollTo({top: 450, behavior: 'instant'});
+    await frame(); await frame();
+    if (!document.querySelector('.site-header').classList.contains('header-hidden')) throw new Error('Header did not hide on downward scroll');
+    for (let i = 0; i < 8; i++) {
+      window.scrollBy({top: -5, behavior: 'instant'});
+      await frame(); await frame();
+    }
+    if (document.querySelector('.site-header').classList.contains('header-hidden')) throw new Error('Header stayed hidden after slow upward scroll');
+  });
   const faq=page.locator('[aria-controls^="faq-answer-"]').first();
   const expanded=await faq.getAttribute('aria-expanded');
   await faq.focus();await page.keyboard.press('Enter');
